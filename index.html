@@ -190,7 +190,7 @@
 
   <!-- ==================== MAIN MENU (TITLE SCREEN) ==================== -->
   <div id="mainMenu" class="fixed inset-0 z-50 flex flex-col items-center justify-between p-4 sm:p-8 pointer-events-auto">
-    <div class="fixed bottom-2 right-3 text-xs sm:text-sm font-bold text-amber-200/90 drop-shadow-[0_1px_0_#000] pointer-events-none">Alpha 1.1</div>
+    <div class="fixed bottom-2 right-3 text-xs sm:text-sm font-bold text-amber-200/90 drop-shadow-[0_1px_0_#000] pointer-events-none">Alpha 0.2</div>
     <div class="mt-2 sm:mt-4 text-center flex flex-col items-center">
       <h1 class="pixel-font text-2xl sm:text-5xl md:text-6xl text-amber-300 tracking-wider drop-shadow-[0_5px_0_#2b1404]"
           style="-webkit-text-stroke: 2px #2b1404;">
@@ -205,14 +205,27 @@
         <span>▶</span>
         <span id="txtPlayBtn">Играть</span>
       </button>
-      <div class="grid grid-cols-2 gap-2 w-full">
-        <button id="btnMenuSettings" class="pa-btn py-2.5 px-2 text-xs font-bold flex items-center justify-center gap-1">
-          <span>⚙️</span><span id="txtMenuSettings">Настройки</span>
-        </button>
+      <div class="grid grid-cols-1 gap-2 w-full">
         <button id="btnMenuFullscreen" class="pa-btn py-2.5 px-2 text-xs font-bold flex items-center justify-center gap-1">
           <span>⛶</span><span id="txtMenuFull">Экран</span>
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== ACCOUNT (registration / sign-in) ==================== -->
+  <div id="authScreen" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/75 pointer-events-auto">
+    <div class="pa-panel-dark w-full max-w-sm p-4 space-y-2.5">
+      <div id="authTitle" class="pixel-font text-sm text-amber-300 text-center">Регистрация аккаунта</div>
+      <div class="flex gap-2"><button id="authTabReg" class="pa-btn-amber flex-1 py-2 text-xs font-extrabold">Регистрация</button><button id="authTabLogin" class="pa-btn flex-1 py-2 text-xs font-extrabold">Вход</button></div>
+      <input id="authName" maxlength="16" autocomplete="username" class="w-full px-3 py-2 rounded-lg bg-[#1a1008] border-2 border-amber-800 text-sm text-white focus:outline-none focus:border-amber-400" />
+      <input id="authPass" type="password" autocomplete="current-password" class="w-full px-3 py-2 rounded-lg bg-[#1a1008] border-2 border-amber-800 text-sm text-white focus:outline-none focus:border-amber-400" />
+      <input id="authPass2" type="password" autocomplete="new-password" class="w-full px-3 py-2 rounded-lg bg-[#1a1008] border-2 border-amber-800 text-sm text-white focus:outline-none focus:border-amber-400" />
+      <input id="authAdminKey" type="password" class="hidden w-full px-3 py-2 rounded-lg bg-[#1a1008] border-2 border-rose-800 text-sm text-white focus:outline-none" />
+      <div id="authLegacyWrap" class="hidden space-y-1"><div id="authLegacyLabel" class="text-[11px] text-amber-100/80"></div><select id="authLegacy" class="w-full px-2 py-2 rounded-lg bg-[#1a1008] border-2 border-amber-800 text-sm text-white"></select></div>
+      <div id="authMsg" class="text-xs text-rose-300 min-h-[1rem]"></div>
+      <button id="authSubmit" class="pa-btn-green w-full py-3 font-extrabold text-sm">Создать аккаунт</button>
+      <button id="authCancel" class="pa-btn w-full py-2 text-xs font-bold">Назад</button>
     </div>
   </div>
 
@@ -247,6 +260,9 @@
           </div>
         </div>
       </div>
+
+      <!-- PLAYER NAME PLATE (between resources and ants) -->
+      <div id="hudPlayerName" class="pa-panel px-2.5 py-1 pointer-events-auto flex items-center gap-1.5 text-xs font-extrabold text-amber-200"><span>👤</span><span id="hudNameText">—</span></div>
 
       <!-- 2. COMPACT ANTS PILL -->
       <div class="flex items-center gap-1.5 pointer-events-auto">
@@ -327,6 +343,9 @@
       Сообщение
     </div>
 
+    <!-- Rally button: independent of the joystick (it is NOT dragged with it) -->
+    <button id="btnRallyArmy" class="pa-btn-amber fixed bottom-4 left-44 z-30 w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center text-2xl shadow-md pointer-events-auto" style="border-radius:10px">📯<span id="rallyText" class="hidden"></span><span id="rallyBadge" class="hidden absolute -top-2 -right-2 min-w-[22px] h-[22px] px-1 rounded-full bg-black border-2 border-amber-400 text-[11px] font-extrabold text-amber-200 flex items-center justify-center pointer-events-none">0</span></button>
+
     <!-- CUSTOMIZABLE (RESIZABLE + MOVABLE) CONTROLS WRAPPER -->
     <div id="controlsContainer" class="fixed bottom-0 left-0 z-30 pointer-events-auto origin-bottom-left" style="transform: scale(1);">
       <!-- Virtual Joystick -->
@@ -336,8 +355,6 @@
           ✥
         </div>
       </div>
-
-      <button id="btnRallyArmy" class="pa-btn-amber absolute left-full bottom-0 ml-2 w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center text-2xl shadow-md" style="border-radius:10px">📯<span id="rallyText" class="hidden"></span><span id="rallyBadge" class="hidden absolute -top-2 -right-2 min-w-[22px] h-[22px] px-1 rounded-full bg-black border-2 border-amber-400 text-[11px] font-extrabold text-amber-200 flex items-center justify-center pointer-events-none">0</span></button>
 
       <!-- Directional Arrows Pad -->
       <div id="dpadZone" class="hidden grid grid-cols-3 gap-1 w-36">
@@ -2310,7 +2327,70 @@
       'te', 'bg', 'sr', 'hr', 'sk', 'da', 'fi', 'no', 'be', 'lt', 'lv', 'sl', 'et',
       'af', 'sq', 'am', 'hy', 'az', 'eu', 'bs', 'ca', 'gl', 'ka', 'gu', 'ha', 'is', 'ga', 'jv', 'kn', 'kk', 'km', 'ky', 'lo', 'la', 'lb', 'mk', 'ml', 'mt', 'mi', 'mr', 'mn', 'ne', 'ps', 'pa', 'si', 'so', 'tg', 'tk', 'uz', 'cy', 'yo', 'zu', 'xh', 'ig', 'eo', 'ht', 'haw', 'mg', 'sm', 'ceb', 'sd', 'or', 'as', 'fy', 'gd', 'co', 'sn', 'st', 'yi'
     ];
-    const RTL_LANGS = ['ar', 'ur', 'fa', 'he', 'ps', 'sd', 'yi'];
+    const RTL_LANGS = ['ar', 'ur', 'fa', 'he', 'ps', 'sd', 'yi', 'ug', 'dv', 'ckb', 'prs'];
+    // ---- more languages (menu words translated, the rest falls back to English) ----
+    const EXTRA_LANGS = [
+      ['my','မြန်မာ','ကစားမည်','ဆက်တင်များ','ကိုလိုနီ','အလုပ်သမားများ','တပ်မတော်','မစ်ရှင်များ'],
+      ['ku','Kurdî','Bilîze','Mîheng','Koloni','Karker','Artêş','Erk'],
+      ['ckb','کوردیی ناوەندی','یاری','ڕێکخستنەکان','کۆلۆنی','کرێکاران','سوپا','ئەرکەکان'],
+      ['br','Brezhoneg','C’hoari','Arventennoù','Koloni','Micherourien','Arme','Gwestoù'],
+      ['oc','Occitan','Jogar','Paramètres','Colonia','Obrièrs','Armada','Missions'],
+      ['ast','Asturianu','Xugar','Axustes','Colonia','Obreres','Exércitu','Misiones'],
+      ['sc','Sardu','Giogare','Impostatziones','Colònia','Operaios','Esèrtzitu','Missiones'],
+      ['fur','Furlan','Zuiâ','Impostazions','Colonie','Operaris','Esercit','Missions'],
+      ['fo','Føroyskt','Spæl','Stillingar','Nýlenda','Arbeiðarar','Herur','Uppgávur'],
+      ['nn','Norsk (nynorsk)','Spel','Innstillingar','Koloni','Arbeidarar','Hær','Oppdrag'],
+      ['rw','Kinyarwanda','Gukina','Igenamiterere','Koloni','Abakozi','Ingabo','Imirimo'],
+      ['rn','Ikirundi','Gukina','Igenamiterere','Koloni','Abakozi','Ingabo','Imirimo'],
+      ['lg','Luganda','Zannya','Enteekateeka','Kolooni','Abakozi','Eggye','Emirimu'],
+      ['ny','Chichewa','Sewerani','Zokonda','Koloni','Antchito','Asilikali','Ntchito'],
+      ['om','Afaan Oromoo','Taphadhu','Qindaa’inoota','Koloonii','Hojjettoota','Loltoota','Ergamoota'],
+      ['ti','ትግርኛ','ተጻወት','ቅጥዕታት','ቅኝ ግዛት','ሰራሕተኛታት','ሰራዊት','ተልእኾታት'],
+      ['sa','संस्कृतम्','क्रीडतु','विन्यासाः','उपनिवेशः','कर्मकराः','सेना','कार्याणि'],
+      ['kok','कोंकणी','खेळ','सेटिंग्ज','वसाहत','कामगार','सैन्य','मोहिमो'],
+      ['mai','मैथिली','खेलू','सेटिंग','उपनिवेश','कामगार','सेना','मिशन'],
+      ['bho','भोजपुरी','खेलीं','सेटिंग','उपनिवेश','मजदूर','सेना','मिशन'],
+      ['ug','ئۇيغۇرچە','ئويناش','تەڭشەك','مۇستەملىكە','ئىشچىلار','ئارمىيە','ۋەزىپىلەر'],
+      ['tt','Татарча','Уйнарга','Көйләүләр','Колония','Эшчеләр','Армия','Биремнәр'],
+      ['ba','Башҡортса','Уйнарға','Көйләүҙәр','Колония','Эшселәр','Армия','Биремдәр'],
+      ['crh','Qırımtatarca','Oyna','Ayarlar','Koloniya','Işçiler','Ordu','Vazifeler'],
+      ['su','Basa Sunda','Maén','Setélan','Koloni','Pagawé','Tentara','Misi'],
+      ['tpi','Tok Pisin','Pilai','Seting','Koloni','Wokman','Ami','Wok'],
+      ['pap','Papiamentu','Hunga','Konfigurashon','Koloniá','Trahadónan','Ehérsito','Misionnan'],
+      ['sco','Scots','Pley','Settins','Colony','Warkers','Airmy','Quests'],
+      ['grc','Ἑλληνική (ἀρχαία)','Παῖζε','Ῥυθμίσεις','Ἀποικία','Ἐργάται','Στρατιά','Ἔργα'],
+      ['ia','Interlingua','Jocar','Configurationes','Colonia','Obreros','Armata','Missiones'],
+      ['lad','Judeo-Español','Djugar','Konfigurasyones','Kolonia','Lavoradores','Egzersito','Mizyones'],
+      ['yue','粵語','開始','設定','殖民地','工蟻','軍隊','任務'],
+      ['zh-TW','繁體中文','開始遊戲','設定','蟻群','工蟻','軍隊','任務'],
+      ['gsw','Schwiizerdütsch','Spiele','Iistellige','Kolonie','Arbeiter','Armee','Uufträg'],
+      ['nds','Plattdüütsch','Spelen','Instellen','Kolonie','Arbeiders','Armee','Opdrääg'],
+      ['bar','Boarisch','Spuin','Eistellungan','Kolonie','Orbeiter','Armee','Aufträg'],
+      ['an','Aragonés','Chugar','Achustes','Colonia','Obreras','Exercito','Misions'],
+      ['vec','Vèneto','Giogar','Inpostasion','Cołonia','Łaoradori','Esercito','Missioni'],
+      ['lmo','Lumbaart','Giugà','Impostazion','Colonia','Operari','Esercit','Missiun'],
+      ['nap','Napulitano','Giocà','Mpostazione','Colonia','Operaie','Esercito','Mmissione'],
+      ['hsb','Hornjoserbšćina','Hrać','Nastajenja','Kolonija','Dźěłaćerjo','Wójsko','Nadawki'],
+      ['dv','ދިވެހި','ކުޅޭ','ސެޓިންގސް','ކޮލޮނީ','މަސައްކަތްތެރިން','ލަޝްކަރު','މިޝަންތައް'],
+      ['prs','دری','بازی','تنظیمات','کلونی','کارگران','اردو','ماموریت‌ها'],
+      ['sr-Latn','Srpski (latinica)','Igraj','Podešavanja','Kolonija','Radnici','Vojska','Zadaci'],
+      ['hi-Latn','Hinglish','Khelo','Settings','Colony','Workers','Army','Missions'],
+      ['ur-Latn','Roman Urdu','Khelein','Settings','Colony','Mazdoor','Fauj','Missions'],
+      ['ar-Latn','Arabizi','Eel3ab','Settings','Colony','Ommal','Gaysh','Mohemmat']
+    ];
+    EXTRA_LANGS.forEach(a => { I18N[a[0]] = { name: a[1], play: a[2], settings: a[3], colony: a[4], workers: a[5], army: a[6], quests: a[7], colonyTitle: a[4], workersTitle: a[5], armyTitle: a[6], questsTitle: a[7], settingsTitle: a[3] }; LANG_ORDER.push(a[0]); });
+    // regional variants (same translation as the base language, own entry in the list)
+    const VARIANTS = [
+      ['en-GB','en','English (UK)'],['en-AU','en','English (Australia)'],['en-CA','en','English (Canada)'],['en-IN','en','English (India)'],['en-NZ','en','English (New Zealand)'],['en-ZA','en','English (South Africa)'],['en-IE','en','English (Ireland)'],['en-SG','en','English (Singapore)'],['en-PH','en','English (Philippines)'],['en-NG','en','English (Nigeria)'],
+      ['es-ES','es','Español (España)'],['es-MX','es','Español (México)'],['es-AR','es','Español (Argentina)'],['es-CO','es','Español (Colombia)'],['es-CL','es','Español (Chile)'],['es-PE','es','Español (Perú)'],['es-VE','es','Español (Venezuela)'],['es-US','es','Español (EE. UU.)'],
+      ['fr-FR','fr','Français (France)'],['fr-CA','fr','Français (Canada)'],['fr-BE','fr','Français (Belgique)'],['fr-CH','fr','Français (Suisse)'],
+      ['de-DE','de','Deutsch (Deutschland)'],['de-AT','de','Deutsch (Österreich)'],['de-CH','de','Deutsch (Schweiz)'],
+      ['pt-BR','pt','Português (Brasil)'],['pt-PT','pt','Português (Portugal)',{ play: 'Jogar', settings: 'Definições', colony: 'Colónia', workers: 'Operárias', colonyTitle: 'Colónia', workersTitle: 'Operárias', settingsTitle: 'Definições' }],['pt-AO','pt','Português (Angola)'],
+      ['it-CH','it','Italiano (Svizzera)'],['nl-BE','nl','Nederlands (België)'],['sv-FI','sv','Svenska (Finland)'],['ro-MD','ro','Română (Moldova)'],['ru-UA','ru','Русский (Украина)'],['ru-KZ','ru','Русский (Казахстан)'],['ru-BY','ru','Русский (Беларусь)'],['nb','no','Norsk (bokmål)'],
+      ['ar-EG','ar','العربية (مصر)'],['ar-SA','ar','العربية (السعودية)'],['ar-AE','ar','العربية (الإمارات)'],['ar-IQ','ar','العربية (العراق)'],['ar-DZ','ar','العربية (الجزائر)'],['ar-MA','ar','العربية (المغرب)'],['ar-TN','ar','العربية (تونس)'],['ar-SY','ar','العربية (سوريا)'],['ar-LB','ar','العربية (لبنان)'],['ar-JO','ar','العربية (الأردن)'],
+      ['zh-CN','zh','中文 (中国大陆)'],['zh-SG','zh','中文 (新加坡)'],['ms-SG','ms','Bahasa Melayu (Singapura)'],['ta-LK','ta','தமிழ் (இலங்கை)'],['ta-SG','ta','தமிழ் (சிங்கப்பூர்)'],['bn-IN','bn','বাংলা (ভারত)'],['ur-IN','ur','اردو (بھارت)'],['sw-KE','sw','Kiswahili (Kenya)'],['sw-TZ','sw','Kiswahili (Tanzania)']
+    ];
+    VARIANTS.forEach(([code, base, name, over]) => { I18N[code] = Object.assign({}, I18N[base], over || {}, { name }); LANG_ORDER.push(code); if (RTL_LANGS.includes(base)) RTL_LANGS.push(code); });
 
     function t(key, vars = {}) {
       const dict = I18N[state.settings.lang] || I18N.ru;
@@ -2472,7 +2552,7 @@
     const RESOURCE_INITIAL_AMOUNT = 300;
     // Scale: worker 7.5 mm = ~32 px  ->  1 cm = 42.7 px
     const PX_PER_CM = 42.7;
-    const SPEED_PLAYER = 195, SPEED_WORKER = 186, SPEED_SOLDIER = 143;   // 6.8 : 6.5 : 5 cm/s ratio for the old-size map
+    const SPEED_PLAYER = 200, SPEED_WORKER = 165, SPEED_SOLDIER = 140;   // player is faster than workers   // 6.8 : 6.5 : 5 cm/s ratio for the old-size map
     const GATHER_TIME = 3;   // seconds to collect a resource (player and workers)
     const HATCH_STAGES = { worker: { egg: 1, s1: 2.5, s23: 5, s4: 1.5 }, soldier: { egg: 1, s1: 5, s23: 10, s4: 3 } };
     const hatchTotal = type => { const h = HATCH_STAGES[type]; return h.egg + h.s1 + h.s23 + h.s4; };
@@ -2511,7 +2591,7 @@
       [[1,R('l',10)],[2,R('m',20)],[3,R('l',30)],[4,R('l',60)],[5,R('m',120)],[6,R('l',200)],[7,R('l',300)],[8,R('l',500)],[9,R('m',800)],[10,R('m',1000)]].forEach(([lv, r]) => add('mushroom', lv, r));
       [[1,R('m',10)],[2,R('l',15)],[3,R('m',25)],[4,R('m',50)],[5,R('l',100)],[6,R('m',150)],[7,R('m',250)],[8,R('m',400)],[9,R('l',700)],[10,R('l',1000)]].forEach(([lv, r]) => add('leaf', lv, r));
       [[1,R('n',20)],[2,R('l',50)],[3,R('l',75)],[4,R('m',100)],[5,R('n',200)],[6,R('n',500)],[7,R('m',750)],[8,R('l',900)],[9,R('l',1000)],[10,R('m',1000)]].forEach(([lv, r]) => add('nut', lv, r));
-      [[2,R('n',20)],[4,R('n',50)],[6,R('n',150)],[8,R('n',400)],[10,R('n',1000)]].forEach(([lv, r]) => add('queen', lv, r));
+      [[2,20],[3,30],[4,60],[5,120],[6,200],[7,300],[8,500],[9,800],[10,1000]].forEach(([lv, n]) => add('queen', lv, R('n', n)));
       [[1,R('n',10)],[3,R('n',40)],[5,R('n',100)],[7,R('n',300)],[10,R('n',800)]].forEach(([lv, r]) => add('nursery', lv, r));
       return q;
     }
@@ -2598,6 +2678,80 @@
     function getSoldierStats() {
       const tier = Math.max(1, Math.min(9, state.rooms.queen - 1));
       return { tier, hp: ARMY_LEVELS[tier].hp, dmg: ARMY_LEVELS[tier].dmg };
+    }
+
+    function isNightNow() {
+      const c = state.environment.cycleTime;
+      return c >= DAY_DURATION + SUNSET_DURATION && c < DAY_DURATION + SUNSET_DURATION + NIGHT_DURATION;
+    }
+
+    // little models of the world resources for the map / minimap
+    function drawResourceIcon(c, type, x, y, k) {
+      c.save(); c.translate(x, y);
+      if (type === 'leaf') {
+        c.rotate(-0.4); c.fillStyle = '#052e16'; c.beginPath(); c.ellipse(0, 0, k * 1.25, k * 0.75, 0, 0, 6.283); c.fill();
+        c.fillStyle = '#22c55e'; c.beginPath(); c.ellipse(0, 0, k * 1.1, k * 0.6, 0, 0, 6.283); c.fill();
+        c.strokeStyle = '#14532d'; c.lineWidth = Math.max(1, k * 0.18); c.beginPath(); c.moveTo(-k * 1.4, k * 0.2); c.lineTo(k * 1.1, 0); c.stroke();
+      } else if (type === 'mushroom') {
+        c.rotate(0.3); c.fillStyle = '#f5f0e6'; c.fillRect(-k * 0.2, -k * 0.4, k * 1.3, k * 0.8);
+        c.fillStyle = '#9f1239'; c.beginPath(); c.ellipse(-k * 0.2, 0, k * 0.85, k, 0, Math.PI / 2, Math.PI * 1.5); c.fill();
+        c.fillStyle = '#e11d48'; c.beginPath(); c.ellipse(-k * 0.15, 0, k * 0.7, k * 0.82, 0, Math.PI / 2, Math.PI * 1.5); c.fill();
+        c.fillStyle = '#fff1f2'; c.beginPath(); c.arc(-k * 0.5, -k * 0.3, k * 0.15, 0, 6.283); c.fill();
+      } else {
+        c.fillStyle = '#2b1404'; c.beginPath(); c.ellipse(0, 0, k * 0.95, k * 1.05, 0, 0, 6.283); c.fill();
+        c.fillStyle = '#b45309'; c.beginPath(); c.ellipse(0, 0, k * 0.82, k * 0.92, 0, 0, 6.283); c.fill();
+        c.fillStyle = '#fde68a'; c.beginPath(); c.ellipse(-k * 0.3, -k * 0.35, k * 0.25, k * 0.35, -0.4, 0, 6.283); c.fill();
+      }
+      c.restore();
+    }
+
+    function roomCost(id) {
+      const n = (state.rooms[id] || 0) + 1;
+      if (n > 10) return null;
+      if (id === 'queen') return { nut: QUEEN_UPGRADE_COST[n] || 0 };
+      if (id === 'nut') return { mushroom: NUT_STORAGE_LEVELS[n].m, leaf: NUT_STORAGE_LEVELS[n].l };
+      if (id === 'leaf') return { mushroom: LEAF_COST_M[n] || 0 };
+      if (id === 'mushroom') return { leaf: MUSH_COST_L[n] || 0 };
+      if (id === 'nursery') return { nut: NURSERY_COST_N[n] || 0 };
+      return null;
+    }
+    function roomGives(id, lvl) {
+      const ru = state.settings.lang === 'ru', T = (a, b) => ru ? a : b, n = Math.min(10, lvl + 1);
+      const mult = l => Math.round(RESOURCE_INITIAL_AMOUNT * (1 + 0.35 * Math.max(0, l - 1)));
+      const al = i => ARMY_LEVELS[i] ? ARMY_LEVELS[i].hp + ' / ' + ARMY_LEVELS[i].dmg : '—';
+      if (id === 'queen') return [[T('Уровень солдат', 'Soldier level'), lvl > 1 ? lvl - 1 : '—', n - 1], [T('Здоровье / урон солдата', 'Soldier HP / damage'), al(lvl - 1), al(n - 1)]];
+      if (id === 'mushroom') return [[T('Макс. рабочих', 'Max workers'), MUSH_WORKERS[lvl], MUSH_WORKERS[n]], [T('Склад грибов', 'Mushroom storage'), STORAGE_CAP[lvl], STORAGE_CAP[n]], [T('Грибов в источнике', 'Mushrooms per source'), lvl ? mult(lvl) : '—', mult(n)]];
+      if (id === 'leaf') return [[T('Склад листьев', 'Leaf storage'), STORAGE_CAP[lvl], STORAGE_CAP[n]], [T('Листьев в источнике', 'Leaves per source'), lvl ? mult(lvl) : '—', mult(n)]];
+      if (id === 'nut') return [[T('Склад орехов', 'Nut storage'), STORAGE_CAP[lvl], STORAGE_CAP[n]], [T('Орехов в источнике', 'Nuts per source'), lvl ? mult(lvl) : '—', mult(n)]];
+      return [[T('Мест для личинок', 'Larva slots'), 1 + lvl, 1 + n]];
+    }
+    function upgradeRoom(id) {
+      if ((state.rooms[id] || 0) >= 10) return;
+      const cost = roomCost(id);
+      for (const k in cost) if (state.resources[k] < cost[k]) return showToast(t('noRes'));
+      for (const k in cost) state.resources[k] -= cost[k];
+      state.rooms[id]++;
+      if (id === 'queen') refreshSoldierStats();
+      if (['leaf', 'mushroom', 'nut'].includes(id)) growNodes(id);
+      sound.playUpgrade(); updateHudValues(); renderModalContent();
+    }
+    // "photo" of where the room is inside the anthill
+    function drawRoomPreview(cv, id) {
+      if (!cv) return;
+      const c = cv.getContext('2d'), W = cv.width, H = cv.height, sx = W / ANTHILL_W, sy = H / ANTHILL_H, t = performance.now() * 0.003;
+      const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#3d2716'); g.addColorStop(1, '#1c1108'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      c.lineCap = 'round'; c.strokeStyle = '#8a5d36';
+      for (const tn of anthillTunnels) { c.lineWidth = Math.max(4, tn.width * sx); c.beginPath(); c.moveTo(tn.x1 * sx, tn.y1 * sy); c.lineTo(tn.x2 * sx, tn.y2 * sy); c.stroke(); }
+      const tint = { exit: '#7a5230', queen: '#86582f', leaf: '#5f7a2c', mushroom: '#8a4a4a', nut: '#8a6328', nursery: '#7a6a8a' };
+      for (const r of anthillRooms) {
+        const sel = r.id === id;
+        c.fillStyle = tint[r.id] || '#7a5230'; c.globalAlpha = (state.rooms[r.id] || r.id === 'exit' || r.id === 'queen') ? 1 : 0.45;
+        c.beginPath(); c.ellipse(r.x * sx, r.y * sy, r.rx * sx, r.ry * sy, 0, 0, 6.283); c.fill(); c.globalAlpha = 1;
+        if (sel) { c.strokeStyle = `rgba(253,224,71,${0.6 + 0.4 * Math.sin(t)})`; c.lineWidth = 4; c.beginPath(); c.ellipse(r.x * sx, r.y * sy, r.rx * sx + 4, r.ry * sy + 4, 0, 0, 6.283); c.stroke(); }
+      }
+      const ic = { queen: '👑', mushroom: '🍄', leaf: '🍃', nut: '🌰', nursery: '🥚', exit: '☀️' };
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      for (const r of anthillRooms) { c.font = (r.id === id ? 30 : 20) + 'px serif'; c.fillText(ic[r.id], r.x * sx, r.y * sy); }
     }
 
     function getWeatherSpeedMultiplier() {
@@ -2744,12 +2898,7 @@
     anthillRooms.forEach((r, i) => { r.seed = i * 1.7 + 0.5; });
 
     // Small crystal alcoves (dead-end caves)
-    const anthillNooks = [
-      { x: 300,  y: 230, r: 70, hue: '#60a5fa' },
-      { x: 1500, y: 230, r: 70, hue: '#c084fc' },
-      { x: 170,  y: 780, r: 60, hue: '#4ade80' },
-      { x: 1630, y: 780, r: 60, hue: '#fbbf24' }
-    ];
+    const anthillNooks = [];   // decorative alcoves removed: every room is now useful / upgradable
     // Glowing lamp-fungi along the tunnels
     const anthillLamps = [[900, 440], [905, 560], [640, 860], [1160, 860], [900, 1290], [560, 455], [1260, 460]];
 
@@ -2781,19 +2930,14 @@
       ...curvedTunnel([[780, 780], [650, 860], [540, 950], [400, 1060]], 80, ['nut'], 8),
       ...curvedTunnel([[1020, 780], [1150, 860], [1270, 950], [1400, 1060]], 80, ['nursery'], 8),
       ...curvedTunnel([[500, 1130], [700, 1250], [900, 1290], [1100, 1250], [1300, 1130]], 70, ['nut', 'nursery'], 0),
-      ...curvedTunnel([[870, 250], [700, 230], [520, 250], [300, 230]], 62),
-      ...curvedTunnel([[930, 250], [1100, 230], [1280, 250], [1500, 230]], 62),
-      ...curvedTunnel([[300, 540], [220, 640], [170, 780]], 60, ['leaf'], 0),
-      ...curvedTunnel([[1500, 540], [1580, 640], [1630, 780]], 60, ['mushroom'], 0)
     ];
-    anthillNooks[2].req = 'leaf'; anthillNooks[3].req = 'mushroom';
 
     // The queen sometimes strolls around her chamber; she freezes and watches the player while he is inside
     const queenAI = { x: 900, y: 690, angle: Math.PI / 2, leg: 0, target: null, pause: 2, watching: false };
     function updateQueen(dt) {
       const r = anthillRooms[1], q = queenAI;
       const inRoom = state.location !== 'surface' && Math.pow((player.x - r.x) / r.rx, 2) + Math.pow((player.y - r.y) / r.ry, 2) < 1;
-      if (inRoom) {                              // stops at once and follows the player with her gaze
+      if (inRoom && !state.hatchQueue.some(h => !h.laid)) {   // stops at once and follows the player with her gaze
         q.watching = true; q.target = null;
         let d = Math.atan2(player.y - q.y, player.x - q.x) - q.angle;
         while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2;
@@ -2932,17 +3076,31 @@
     const particles = [];
     let raiderBeetle = null;
 
-    const UG_PATH = [[900, 700], [905, 580], [880, 450], [925, 335], [900, 235]];
-    function stepUg(a, speed, dt) {                      // underground walk: queen room -> tunnel -> exit
-      const tgt = UG_PATH[a.ug.i + 1];
-      if (!tgt) { a.ug = null; a.x = anthillEntrance.x + (Math.random() - 0.5) * 30; a.y = anthillEntrance.y + 26; return; }
+    const UG_OUT = [[900, 700], [905, 580], [880, 450], [925, 335], [900, 235]];      // queen room -> exit
+    const UG_TO = {                                                                  // exit -> centre of each storage room
+      leaf:     [[900, 235], [925, 335], [880, 440], [720, 410], [560, 455], [360, 480]],
+      mushroom: [[900, 235], [925, 335], [915, 430], [1090, 405], [1260, 460], [1440, 480]],
+      nut:      [[900, 235], [925, 335], [880, 450], [905, 580], [840, 720], [780, 780], [650, 860], [540, 950], [400, 1060]],
+      nursery:  [[900, 235], [925, 335], [880, 450], [905, 580], [960, 720], [1020, 780], [1150, 860], [1270, 950], [1400, 1060]]
+    };
+    function stepUg(a, speed, dt) {
+      const g = a.ug, tgt = g.path[g.i];
+      if (!tgt) {
+        if (g.dest && !g.back) {                      // reached the storage room: put the item down, walk back out
+          if (a.carrying) { addResourceCapped(a.carrying.type, a.carrying.amount); a.carrying = null; updateHudValues(); }
+          g.back = true; g.path = g.path.slice().reverse(); g.i = 1; return;
+        }
+        a.ug = null; a.x = anthillEntrance.x + (Math.random() - 0.5) * 30; a.y = anthillEntrance.y + 26;
+        if ('state' in a) a.state = a.assignedType ? 'seeking' : 'idle';
+        return;
+      }
       const dx = tgt[0] - a.ugx, dy = tgt[1] - a.ugy, d = Math.hypot(dx, dy);
-      if (d < 8) { a.ug.i++; return; }
-      a.angle = Math.atan2(dy, dx);
-      a.ugx += dx / d * speed * 0.8 * dt; a.ugy += dy / d * speed * 0.8 * dt;
-      a.legPhase += dt * speed * 0.8 / 5.5;
+      if (d < 8) { g.i++; return; }
+      const sp = speed * 0.8 * (a.carrying ? 0.9 : 1);
+      a.angle = Math.atan2(dy, dx); a.ugx += dx / d * sp * dt; a.ugy += dy / d * sp * dt; a.legPhase += dt * sp / 5.5;
     }
-    function startUg(a) { a.ug = { i: 0 }; a.ugx = 900 + (Math.random() - 0.5) * 60; a.ugy = 700 + (Math.random() - 0.5) * 30; }
+    function startUg(a) { a.ug = { path: UG_OUT, i: 1 }; a.ugx = 900 + (Math.random() - 0.5) * 60; a.ugy = 700 + (Math.random() - 0.5) * 30; }
+    function startUgDeliver(a, type) { const p = UG_TO[type]; a.ug = { path: p, i: 1, dest: type, back: false }; a.ugx = p[0][0] + (Math.random() - 0.5) * 20; a.ugy = p[0][1]; }
     function patrolAround(a, speed, dt) {                // walk around the anthill territory until given orders
       if (a.patrolIdx === undefined) { a.patrolIdx = a.id % ANTHILL_PATROL_WAYPOINTS.length; a.patrolPause = 0; }
       const wp = ANTHILL_PATROL_WAYPOINTS[a.patrolIdx % ANTHILL_PATROL_WAYPOINTS.length], sa = a.id * 1.9;
@@ -3166,6 +3324,8 @@
       const maxTop = Math.max(8, viewH - rect.height - 8);
       const newLeft = Math.max(8, Math.min(maxLeft, e.clientX - ctrlDragOffset.x));
       const newTop = Math.max(8, Math.min(maxTop, e.clientY - ctrlDragOffset.y));
+      const cand = { l: newLeft, t: newTop, r: newLeft + rect.width, b: newTop + rect.height };
+      if (getObstacleRects().some(o => cand.l < o.r + 6 && cand.r > o.l - 6 && cand.t < o.b + 6 && cand.b > o.t - 6)) return;   // never cover buttons
       state.settings.controlPos = { left: Math.round(newLeft), top: Math.round(newTop) };
       applyControlsTransform();
     });
@@ -3173,6 +3333,19 @@
     controlsContainer.addEventListener('pointerup', (e) => {
       if (e.pointerId === ctrlDraggingPointer) ctrlDraggingPointer = null;
     });
+
+    function getObstacleRects() {
+      const out = [];
+      document.querySelectorAll('button, #minimapCanvas, #hudPlayerName').forEach(el => {
+        if (controlsContainer.contains(el) || el.closest('#modalBackdrop') || el.closest('#mainMenu') || el.closest('#authScreen')) return;
+        const wasHidden = el.classList.contains('hidden');
+        if (wasHidden && ['btnContextAction', 'btnAttackBeetle', 'btnRecallArmy'].includes(el.id)) el.classList.remove('hidden');   // reserve the spot where they appear
+        const r = el.getBoundingClientRect();
+        if (wasHidden) el.classList.add('hidden');
+        if (r.width > 0 && r.height > 0) out.push({ l: r.left, t: r.top, r: r.right, b: r.bottom });
+      });
+      return out;
+    }
 
     function applyControlsTransform() {
       const scale = state.settings.controlScale || 1.0;
@@ -3289,10 +3462,22 @@
       sound.updateMusicLoop();
     }
 
+    function queueWorkerAtQueen() {
+      const queued = state.hatchQueue.filter(h => h.type === 'worker').length;
+      if (state.hatchQueue.length >= getMaxNurserySlots()) return showToast(t('nurseryFull'));
+      if (workers.length + queued >= getMaxWorkers()) return showToast(t('workerLimit'));
+      if (state.resources.mushroom < 1) return showToast(t('need1Mush'));
+      state.resources.mushroom -= 1;
+      state.hatchQueue.push({ type: 'worker', laid: false, age: 0, total: hatchTotal('worker') });
+      sound.playClick();
+      updateHudValues();
+    }
+
     function triggerContextAction() {
       if (!currentContext) return;
       if (currentContext.type === 'enter_anthill') enterAnthill();
       else if (currentContext.type === 'exit_anthill') exitAnthill();
+      else if (currentContext.type === 'queen_worker') queueWorkerAtQueen();
       else if (currentContext.type === 'harvest' && currentContext.node) {
         if (player.harvestCooldown <= 0) {
           if (!player.gather) startGather(currentContext.node);
@@ -3328,7 +3513,7 @@
     function updateGame(dt) {
       if (state.screen !== 'game') return;
 
-      const weatherMult = getWeatherSpeedMultiplier();
+      const weatherMult = getWeatherSpeedMultiplier() * (isNightNow() ? 1.05 : 1);   // ants are 5% faster at night
 
       // 1. 8-Minute Day/Night Cycle
       state.environment.cycleTime = (state.environment.cycleTime + dt) % FULL_CYCLE_SECONDS;
@@ -3501,6 +3686,8 @@
       } else {
         if (Math.hypot(player.x - anthillExit.x, player.y - anthillExit.y) <= anthillExit.radius + 28) {
           found = { type: 'exit_anthill' };
+        } else if (Math.hypot(player.x - queenAI.x, player.y - queenAI.y) <= 120) {
+          found = { type: 'queen_worker' };       // workers are created by approaching the queen
         }
       }
 
@@ -3513,6 +3700,9 @@
         } else if (found.type === 'exit_anthill') {
           iconEl.textContent = '☀️';
           titleEl.textContent = t('exitAnthill');
+        } else if (found.type === 'queen_worker') {
+          iconEl.textContent = '🐜';
+          titleEl.textContent = state.settings.lang === 'ru' ? 'Создать рабочего (1 🍄)' : 'Create a worker (1 🍄)';
         } else if (found.type === 'harvest') {
           const keyMap = { leaf: 'gatherLeaf', mushroom: 'gatherMushroom', nut: 'gatherNut' };
           const icons = { leaf: '🍃', mushroom: '🍄', nut: '🌰' };
@@ -3581,16 +3771,8 @@
             w.x += (dx / dist) * workerSpeed * 0.9 * dt;
             w.y += (dy / dist) * workerSpeed * 0.9 * dt;
           } else {
-            if (w.carrying) {
-              const deposited = addResourceCapped(w.carrying.type, w.carrying.amount);
-              if (deposited > 0 && state.location === 'surface') {
-                const iconMap = { leaf: '🍃', mushroom: '🍄', nut: '🌰' };
-                addFloatingText(anthillEntrance.x, anthillEntrance.y - 30, `+${deposited} ${iconMap[w.carrying.type]}`, '#fde68a');
-              }
-              w.carrying = null;
-              updateHudValues();
-            }
-            w.state = w.assignedType ? 'seeking' : 'idle';
+            if (w.carrying) { startUgDeliver(w, w.carrying.type); w.state = 'inside'; }   // carry it into the anthill, to the right room
+            else w.state = w.assignedType ? 'seeking' : 'idle';
           }
         }
       }
@@ -3606,9 +3788,9 @@
       chaseR: 640,
       aggroTime: 5.0,
       killWait: 2.5,
-      contact: 24,
+      contact: 34,
       patrolSpeed: 72,
-      chaseSpeed: 235,
+      chaseSpeed: 245,
       patrolR: 400,
       minSpawnDist: 1700
     };
@@ -3638,7 +3820,7 @@
 
     function beetleTargets() {
       const list = [];
-      if (state.location === 'surface') list.push({ kind: 'player', ref: player });
+      if (state.location === 'surface' && !devState.god) list.push({ kind: 'player', ref: player });
       for (const w of workers) list.push({ kind: 'worker', ref: w });
       for (const s of soldiers) if (!s.ug) list.push({ kind: 'soldier', ref: s });
       return list;
@@ -3658,9 +3840,10 @@
       if (c.kind === 'player') {
         const lost = Math.ceil(state.resources.mushroom * 0.1);   // death costs 10% of mushrooms (nothing if none)
         state.resources.mushroom = Math.max(0, state.resources.mushroom - lost);
-        player.x = anthillEntrance.x;
-        player.y = anthillEntrance.y + 92;
-        player.moveTarget = null;
+        state.location = 'anthill';                       // respawn in the queen's chamber
+        player.x = anthillRooms[1].x + 40; player.y = anthillRooms[1].y + 70;
+        player.carry = null; player.gather = null; player.moveTarget = null;
+        sound.updateMusicLoop();
         state.armyAttackOrder = false;
         showToast(t('playerDied') + (lost > 0 ? ` −${lost} 🍄` : ''));
       } else if (c.kind === 'worker') {
@@ -3677,7 +3860,7 @@
 
     function updateBeetle(dt) {
       const b = raiderBeetle;
-      b.legPhase += dt * (b.mode === 'chase' ? BEETLE.chaseSpeed : b.mode === 'patrol' ? BEETLE.patrolSpeed : 0) / 9;
+      b.legPhase += dt * (b.mode === 'chase' ? BEETLE.chaseSpeed : b.mode === 'patrol' ? BEETLE.patrolSpeed : 0) / 8;
       if (b.waitTimer > 0) { b.waitTimer -= dt; return; }
       if (b.provoked) {                       // hit by soldiers -> attack at once
         b.provoked = false;
@@ -4047,43 +4230,48 @@
 
     // ----- Spider (Arachnida): cephalothorax + abdomen, 4 pairs of legs, chelicerae, pedipalps, 8 eyes, spinnerets -----
     function drawSpider(c, x, y, angle, legPhase, scale = 1.55) {
-      c.save(); c.translate(x, y); c.rotate(angle); c.scale(scale, scale);
+      c.save(); c.translate(x, y);
+      c.rotate(angle + Math.sin(legPhase) * 0.035);                 // body sways with the stride
+      c.scale(scale, scale);
+      c.translate(0, Math.sin(legPhase * 2) * 0.9);                  // and bobs up and down
       const body = '#7b8190', dark = '#2f343e', light = '#b3bac7';
       const ell = (cx, cy, rx, ry, fill, rot = 0) => { c.beginPath(); c.ellipse(cx, cy, rx, ry, rot, 0, 6.2832); c.fillStyle = fill; c.fill(); };
       c.globalAlpha = 0.3; ell(-12, 4, 64, 30, '#000'); c.globalAlpha = 1;
       c.lineCap = 'round'; c.lineJoin = 'round';
+      // 8 legs, alternating (tetrapod) gait: swing + lifted knees on the forward stroke
       const ang = [0.55, 1.15, 1.9, 2.55], axs = [13, 6, -2, -10];
       for (let i = 0; i < 4; i++) for (const sd of [-1, 1]) {
-        const ph = legPhase + ((i + (sd > 0 ? 1 : 0)) % 2) * Math.PI, a = ang[i] + Math.sin(ph) * 0.13;
-        const x0 = axs[i], y0 = sd * 8;
-        const k1x = x0 + Math.cos(a) * 26, k1y = y0 + sd * Math.sin(a) * 26;
-        const a2 = a + (i < 2 ? -0.7 : 0.7), k2x = k1x + Math.cos(a2) * 30, k2y = k1y + sd * Math.sin(a2) * 30;
+        const ph = legPhase + ((i + (sd > 0 ? 1 : 0)) % 2) * Math.PI;
+        const sw = Math.sin(ph), lift = Math.max(0, Math.cos(ph)), a = ang[i] + sw * 0.3;
+        const x0 = axs[i], y0 = sd * 8, L1 = 26 * (1 + 0.14 * lift), L2 = 30 * (1 - 0.16 * lift);
+        const k1x = x0 + Math.cos(a) * L1, k1y = y0 + sd * Math.sin(a) * L1;
+        const a2 = a + (i < 2 ? -0.7 : 0.7) + lift * (i < 2 ? -0.25 : 0.25), k2x = k1x + Math.cos(a2) * L2, k2y = k1y + sd * Math.sin(a2) * L2;
         const a3 = a2 + (i < 2 ? -0.5 : 0.5), fx = k2x + Math.cos(a3) * 16, fy = k2y + sd * Math.sin(a3) * 16;
         for (const [w, col] of [[5.4, dark], [3.2, body]]) {
           c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x0, y0); c.lineTo(k1x, k1y); c.lineTo(k2x, k2y); c.lineTo(fx, fy); c.stroke();
         }
         ell(k1x, k1y, 3, 3, light);
       }
-      // abdomen: soft, rounded, with spinnerets at the rear
+      // abdomen swings slightly against the stride
+      c.save(); c.translate(-7, 0); c.rotate(Math.sin(legPhase + 1) * 0.07); c.translate(7, 0);
       ell(-34, 0, 32, 28, dark); ell(-34, 0, 30, 26, body);
       ell(-39, -9, 16, 9, 'rgba(255,255,255,0.22)');
       c.strokeStyle = '#4b5160'; c.lineWidth = 3;
       for (let k = 0; k < 3; k++) { c.beginPath(); c.ellipse(-27 - k * 10, 0, 9, 18 - k * 3, 0, -1.25, 1.25); c.stroke(); }
       ell(-65, -3.5, 3.6, 3, dark); ell(-65, 3.5, 3.6, 3, dark); ell(-63, 0, 3, 2.6, '#4b5160');
-      ell(-7, 0, 5, 6.5, dark);                                          // pedicel
-      // cephalothorax
+      c.restore();
+      ell(-7, 0, 5, 6.5, dark);
       ell(6, 0, 23, 19, dark); ell(6, 0, 21, 17, body);
       ell(3, -3, 13, 8, 'rgba(255,255,255,0.28)'); ell(1, 0, 3.2, 1.6, dark);
-      // 8 simple eyes
       for (const [ex, ey, er] of [[20, -4.5, 2], [21.5, -1.6, 2], [21.5, 1.6, 2], [20, 4.5, 2], [14, -8.5, 1.7], [14, 8.5, 1.7], [14.5, -3.5, 1.5], [14.5, 3.5, 1.5]]) {
         ell(ex, ey, er, er, '#0a0a0a'); ell(ex + 0.5, ey - 0.6, er * 0.35, er * 0.35, '#e5e7eb');
       }
-      // chelicerae with fangs + pedipalps
       for (const sd of [-1, 1]) {
+        const pw = Math.sin(legPhase * 2 + sd) * 1.3;               // pedipalps twitch while walking
         ell(28, sd * 5, 6.5, 3.8, dark); ell(28, sd * 5, 5.5, 2.9, body);
         c.strokeStyle = '#111827'; c.lineWidth = 2.3; c.beginPath(); c.moveTo(32, sd * 5); c.quadraticCurveTo(39, sd * 5.5, 38, sd * 2); c.stroke();
-        for (const [w, col] of [[4.2, dark], [2.4, body]]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(22, sd * 11); c.lineTo(33, sd * 12); c.lineTo(40, sd * 9); c.stroke(); }
-        ell(41.5, sd * 8.5, 3.2, 2.8, dark);
+        for (const [w, col] of [[4.2, dark], [2.4, body]]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(22, sd * 11); c.lineTo(33, sd * 12 + pw); c.lineTo(40, sd * 9 + pw); c.stroke(); }
+        ell(41.5, sd * 8.5 + pw, 3.2, 2.8, dark);
       }
       c.restore();
     }
@@ -4292,10 +4480,10 @@
 
       if (raiderBeetle) {
         const sp = raiderBeetle;
-        drawSpider(ctx, sp.x, sp.y, sp.angle, sp.legPhase, 0.45);
-        ctx.fillStyle = '#000'; ctx.fillRect(sp.x - 27, sp.y - 46, 54, 9);
-        ctx.fillStyle = '#ef4444'; ctx.fillRect(sp.x - 25, sp.y - 44, 50 * Math.max(0, sp.hp / sp.maxHp), 5);
-        if (sp.mode === 'aggro' || sp.mode === 'chase') drawAlertMark(ctx, sp.x, sp.y - 66);   // red "!" = aggroed
+        drawSpider(ctx, sp.x, sp.y, sp.angle, sp.legPhase, 0.62);      // 2x the player's size
+        ctx.fillStyle = '#000'; ctx.fillRect(sp.x - 33, sp.y - 62, 66, 9);
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(sp.x - 31, sp.y - 60, 62 * Math.max(0, sp.hp / sp.maxHp), 5);
+        if (sp.mode === 'aggro' || sp.mode === 'chase') drawAlertMark(ctx, sp.x, sp.y - 86);   // red "!" = aggroed
       }
 
       drawTopDownAnt(ctx, player.x, player.y, player.angle, player.legPhase, { scale: 0.72, carryingType: player.carry ? player.carry.type : null });
@@ -4306,7 +4494,7 @@
       }
     }
 
-    // ==================== UNDERGROUND RENDERER (Alpha 1.1) ====================
+    // ==================== UNDERGROUND RENDERER (Alpha 0.2) ====================
     function mulberry(seed) {
       return function () {
         seed |= 0; seed = seed + 0x6D2B79F5 | 0;
@@ -4575,7 +4763,7 @@
       }
       ctx.globalCompositeOperation = 'source-over';
 
-      for (const a of workers) if (a.ug) drawTopDownAnt(ctx, a.ugx, a.ugy, a.angle, a.legPhase, { scale: 0.72 });
+      for (const a of workers) if (a.ug) drawTopDownAnt(ctx, a.ugx, a.ugy, a.angle, a.legPhase, { scale: 0.72, carryingType: a.carrying ? a.carrying.type : null });
       for (const a of soldiers) if (a.ug) drawTopDownAnt(ctx, a.ugx, a.ugy, a.angle, a.legPhase, { scale: 0.81, isSoldier: true });
       drawTopDownAnt(ctx, player.x, player.y, player.angle, player.legPhase, { scale: 0.72, carryingType: player.carry ? player.carry.type : null });
     }
@@ -4624,71 +4812,61 @@
     }
 
     function drawMainMenuBackground() {
-      const splitY = Math.floor(viewH * 0.58);
-      const skyGrad = ctx.createLinearGradient(0, 0, 0, splitY);
-      skyGrad.addColorStop(0, '#143316');
-      skyGrad.addColorStop(0.5, '#255926');
-      skyGrad.addColorStop(1, '#3b7a32');
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(0, 0, viewW, splitY);
-
-      for (let tx = -20; tx < viewW + 90; tx += 90) {
-        const h = 140 + ((tx * 17) % 90);
-        ctx.fillStyle = '#2d1b0e';
-        ctx.fillRect(tx + 24, splitY - h, 24, h);
-        ctx.fillStyle = '#1b471c';
-        ctx.fillRect(tx - 6, splitY - h - 40, 84, 65);
-        ctx.fillStyle = '#2d6e29';
-        ctx.fillRect(tx + 4, splitY - h - 55, 64, 50);
+      const W = viewW, H = viewH, t = performance.now() * 0.001, splitY = Math.floor(H * 0.62);
+      // twilight sky
+      const sky = ctx.createLinearGradient(0, 0, 0, splitY);
+      sky.addColorStop(0, '#0b1d3a'); sky.addColorStop(0.5, '#3a5f86'); sky.addColorStop(1, '#f2b366');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, splitY + 4);
+      for (let i = 0; i < 70; i++) {                                          // twinkling stars
+        const x = (i * 197.3) % W, y = (i * 83.7) % (splitY * 0.55);
+        ctx.fillStyle = `rgba(255,255,255,${0.25 + 0.5 * Math.abs(Math.sin(t * 1.2 + i))})`; ctx.fillRect(x, y, 2, 2);
       }
-
-      ctx.fillStyle = '#4ea832';
-      ctx.fillRect(0, splitY - 10, viewW, 18);
-      ctx.fillStyle = '#76d94c';
-      for (let gx = 0; gx < viewW; gx += 16) ctx.fillRect(gx, splitY - 14, 8, 6);
-
-      ctx.fillStyle = dirtWallPattern;
-      ctx.fillRect(0, splitY + 8, viewW, viewH - splitY);
-
-      ctx.strokeStyle = '#5c381c';
-      ctx.lineWidth = 10;
-      for (let rx = 80; rx < viewW; rx += 220) {
-        ctx.beginPath();
-        ctx.moveTo(rx, splitY + 8);
-        ctx.lineTo(rx - 25, splitY + 75);
-        ctx.lineTo(rx + 18, splitY + 150);
-        ctx.lineTo(rx - 15, splitY + 230);
-        ctx.stroke();
+      const sx = W * 0.74, sy = splitY - 26;                                   // low sun with glow
+      const glow = ctx.createRadialGradient(sx, sy, 10, sx, sy, W * 0.55);
+      glow.addColorStop(0, 'rgba(255,214,140,0.75)'); glow.addColorStop(1, 'rgba(255,214,140,0)');
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, splitY + 4);
+      ctx.fillStyle = '#ffeab0'; ctx.beginPath(); ctx.arc(sx, sy, 34, 0, 6.283); ctx.fill();
+      // layered hills + tree line (parallax-free silhouettes)
+      const hill = (base, amp, freq, col, ph) => { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0, splitY + 6); for (let x = 0; x <= W; x += 12) ctx.lineTo(x, base + Math.sin(x * freq + ph) * amp + Math.sin(x * freq * 2.3 + ph) * amp * 0.4); ctx.lineTo(W, splitY + 6); ctx.closePath(); ctx.fill(); };
+      hill(splitY - 80, 26, 0.006, '#1c3b4a', 0.5); hill(splitY - 50, 22, 0.009, '#1f4a35', 2.0); hill(splitY - 24, 14, 0.014, '#27602f', 4.0);
+      for (let x = -10; x < W + 40; x += 46) {                                 // round tree canopies
+        const h = 36 + ((x * 13) % 30), y = splitY - 18 - ((x * 7) % 10);
+        ctx.fillStyle = '#17331f'; ctx.fillRect(x + 12, y - h * 0.4, 6, h * 0.5);
+        ctx.fillStyle = '#1d4a28'; ctx.beginPath(); ctx.arc(x + 15, y - h * 0.7, h * 0.55, 0, 6.283); ctx.fill();
+        ctx.fillStyle = '#2a6b35'; ctx.beginPath(); ctx.arc(x + 11, y - h * 0.8, h * 0.35, 0, 6.283); ctx.fill();
       }
-
-      const tNow = performance.now() * 0.003;
-      const centerX = viewW / 2;
-      const centerY = splitY - 8;
-      const heroScale = Math.max(2.6, Math.min(4.0, viewW / 240));
-
-      drawTopDownAnt(ctx, centerX, centerY, -Math.PI / 2 + Math.sin(tNow * 0.5) * 0.12, tNow * 2, {
-        scale: heroScale,
-        bodyColor: '#9a3412',
-        darkColor: '#2b0d04',
-        highlightColor: '#ea580c',
-        stripeColor: '#fbbf24'
-      });
-
-      const smallPositions = [
-        { x: centerX - 150, y: splitY + 42, a: 0.2 },
-        { x: centerX + 155, y: splitY + 38, a: Math.PI - 0.2 },
-        { x: centerX - 95, y: splitY + 85, a: -0.3 },
-        { x: centerX + 100, y: splitY + 82, a: Math.PI + 0.3 }
-      ];
-      smallPositions.forEach((sp, idx) => {
-        drawTopDownAnt(ctx, sp.x + Math.sin(tNow + idx) * 14, sp.y, sp.a, tNow * 4 + idx, {
-          scale: 1.25,
-          bodyColor: '#854d0e',
-          darkColor: '#3b1a06',
-          highlightColor: '#ca8a04',
-          carryingType: idx % 2 === 0 ? 'leaf' : 'nut'
-        });
-      });
+      // ground: grass + soil with glowing tunnels
+      ctx.fillStyle = '#4c9a38'; ctx.fillRect(0, splitY - 4, W, 16);
+      ctx.fillStyle = '#7ad152'; for (let gx = 0; gx < W; gx += 14) ctx.fillRect(gx, splitY - 8 + ((gx * 3) % 5), 7, 6);
+      ctx.fillStyle = dirtWallPattern; ctx.fillRect(0, splitY + 12, W, H - splitY);
+      ctx.fillStyle = 'rgba(8,4,2,0.35)'; ctx.fillRect(0, splitY + 12, W, H - splitY);
+      ctx.lineCap = 'round';
+      for (const [dx, dy] of [[-0.28, 0.18], [0.3, 0.14], [0, 0.3]]) {
+        ctx.strokeStyle = 'rgba(255,190,90,0.28)'; ctx.lineWidth = 16;
+        ctx.beginPath(); ctx.moveTo(W / 2, splitY + 10); ctx.quadraticCurveTo(W / 2 + dx * W * 0.5, splitY + 50, W / 2 + dx * W, splitY + 40 + dy * 200); ctx.stroke();
+      }
+      // the anthill mound in the middle
+      const cx = W / 2, mh = Math.max(46, Math.min(80, W / 7));
+      ctx.fillStyle = '#5a381c'; ctx.beginPath(); ctx.ellipse(cx, splitY + 6, mh * 1.7, mh, 0, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = '#7c4f28'; ctx.beginPath(); ctx.ellipse(cx - 6, splitY + 2, mh * 1.35, mh * 0.8, 0, Math.PI, 0); ctx.fill();
+      ctx.fillStyle = '#1b0f06'; ctx.beginPath(); ctx.ellipse(cx, splitY + 4, mh * 0.34, mh * 0.2, 0, 0, 6.283); ctx.fill();
+      // hero ant on top + a column of workers carrying food
+      const heroScale = Math.max(2.4, Math.min(3.8, W / 250)), ta = t * 2;
+      drawTopDownAnt(ctx, cx, splitY - mh * 0.95, -Math.PI / 2 + Math.sin(t) * 0.1, ta * 2, { scale: heroScale });
+      for (let i = 0; i < 5; i++) {
+        const ph = (t * 0.07 + i * 0.2) % 1, dir = i % 2 ? 1 : -1, x = cx + dir * (mh * 1.8 + ph * (W * 0.42 - mh * 1.8));
+        drawTopDownAnt(ctx, x, splitY + 26 + (i % 3) * 20, dir > 0 ? Math.PI : 0, t * 7 + i, { scale: 1.2, carryingType: ['leaf', 'nut', 'mushroom'][i % 3] });
+      }
+      // fireflies
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 26; i++) {
+        const fx = (i * 211 + Math.sin(t * 0.4 + i) * 40 + W) % W, fy = splitY * 0.35 + ((i * 97) % (splitY * 0.6)) + Math.cos(t * 0.5 + i) * 20, a = 0.3 + 0.5 * Math.abs(Math.sin(t * 1.5 + i));
+        ctx.fillStyle = `rgba(255,236,150,${a * 0.18})`; ctx.beginPath(); ctx.arc(fx, fy, 9, 0, 6.283); ctx.fill();
+        ctx.fillStyle = `rgba(255,248,200,${a})`; ctx.fillRect(fx - 1, fy - 1, 3, 3);
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.4, W / 2, H / 2, Math.max(W, H) * 0.8);
+      vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.5)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
     }
 
     // Square local minimap (shows a square region slightly larger than player's camera view)
@@ -4725,10 +4903,7 @@
 
         // Resource nodes
         for (const n of resourceNodes) {
-          minimapCtx.fillStyle = n.type === 'leaf' ? '#4ade80' : n.type === 'mushroom' ? '#fb7185' : '#fbbf24';
-          minimapCtx.beginPath();
-          minimapCtx.arc((n.x - x0) * s, (n.y - y0) * s, 4, 0, Math.PI * 2);
-          minimapCtx.fill();
+          drawResourceIcon(minimapCtx, n.type, (n.x - x0) * s, (n.y - y0) * s, 4.5);
         }
 
         // Workers = small black dots, soldiers = small circles, spider = HUGE grey dot
@@ -4796,8 +4971,7 @@
         c.fillStyle = '#243b19'; c.fillRect(LAND_MIN * sx, LAND_MIN * sy, (LAND_MAX - LAND_MIN) * sx, (LAND_MAX - LAND_MIN) * sy);
         c.fillStyle = '#a16207'; c.beginPath(); c.arc(anthillEntrance.x * sx, anthillEntrance.y * sy, 10, 0, Math.PI * 2); c.fill();
         for (const n of resourceNodes) {
-          c.fillStyle = n.type === 'leaf' ? '#4ade80' : n.type === 'mushroom' ? '#fb7185' : '#fbbf24';
-          c.beginPath(); c.arc(n.x * sx, n.y * sy, 8, 0, Math.PI * 2); c.fill();
+          drawResourceIcon(c, n.type, n.x * sx, n.y * sy, 9);
         }
         c.fillStyle = '#000'; c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 1;
         for (const w of workers) { c.beginPath(); c.arc(w.x * sx, w.y * sy, 3, 0, 6.2832); c.fill(); c.stroke(); }
@@ -4862,6 +5036,7 @@
         const bc = document.getElementById('bigMapCanvas');
         if (bc) drawFullWorldMap(bc);
       }
+      if (state.activeModal === 'colony' && colonyView) drawRoomPreview(document.getElementById('roomPreview'), colonyView);
       if (state.activeModal === 'bestiary') {
         const bs = document.getElementById('bestiarySpider');
         if (bs) {
@@ -4876,7 +5051,6 @@
     // ==================== HUD & LOCALIZATION SYNC ====================
     function applyLocalization() {
       document.getElementById('txtPlayBtn').textContent = t('play');
-      document.getElementById('txtMenuSettings').textContent = t('settings');
       document.getElementById('txtMenuFull').textContent = t('fullscreen');
 
       document.getElementById('navColony').textContent = t('colony');
@@ -4994,16 +5168,10 @@
     document.getElementById('btnPlay').addEventListener('click', () => {
       sound.init();
       sound.playClick();
-      state.screen = 'game';
-      document.getElementById('mainMenu').classList.add('hidden');
-      document.getElementById('gameHud').classList.remove('hidden');
-      resizeCanvas();
-      applySettingsToDom();
-      applyLocalization();
+      if (currentAccount) startGame(); else showAuth();     // registration / sign-in first
     });
 
     document.getElementById('btnMenuFullscreen').addEventListener('click', toggleFullscreen);
-    document.getElementById('btnMenuSettings').addEventListener('click', () => openModal('settings'));
     document.getElementById('btnHudSettings').addEventListener('click', () => openModal('settings'));
 
     document.getElementById('btnZoomIn').addEventListener('click', () => {
@@ -5026,12 +5194,17 @@
     const modalBody = document.getElementById('modalBody');
 
     let _modalCloseTimer = null;
-    let bestiaryView = 'root';
+    let bestiaryView = 'root', colonyView = null, settingsTab = 'sound';
     modalBody.addEventListener('click', (e) => {
-      const o = e.target.closest('[data-open]');
-      if (o) { if (o.dataset.open === 'bestiary') bestiaryView = 'root'; openModal(o.dataset.open); return; }
-      const v = e.target.closest('[data-bv]');
-      if (v) { bestiaryView = v.dataset.bv; sound.playClick(); renderModalContent(); }
+      const q = sel => e.target.closest(sel);
+      let el;
+      if ((el = q('[data-open]'))) { if (el.dataset.open === 'bestiary') bestiaryView = 'root'; if (el.dataset.open === 'colony') colonyView = null; openModal(el.dataset.open); return; }
+      if ((el = q('[data-bv]'))) { bestiaryView = el.dataset.bv; sound.playClick(); renderModalContent(); return; }
+      if ((el = q('[data-croom]'))) { colonyView = el.dataset.croom; sound.playClick(); renderModalContent(); return; }
+      if ((el = q('[data-cback]'))) { colonyView = null; sound.playClick(); renderModalContent(); return; }
+      if ((el = q('[data-upg]'))) { upgradeRoom(el.dataset.upg); return; }
+      if ((el = q('[data-stab]'))) { settingsTab = el.dataset.stab; sound.playClick(); renderModalContent(); return; }
+      if ((el = q('[data-dev]'))) { devAction(el.dataset.dev); return; }
     });
     const MODAL_LEFT = ['colony', 'workers', 'settings'];
     function closeModal() {
@@ -5045,7 +5218,7 @@
 
     // Tap anywhere outside the panel closes it (tapping the menu button again lands here too)
     modalBackdrop.addEventListener('click', (e) => {
-      if (!document.getElementById('modalPanel').contains(e.target)) closeModal();
+      if (!e.composedPath().includes(document.getElementById('modalPanel'))) closeModal();
     });
 
     function getQuestPercent(q) {
@@ -5082,122 +5255,35 @@
       if (type === 'colony') {
         modalIcon.textContent = '👑';
         modalTitle.textContent = t('colony');
-
-        const qLvl = state.rooms.queen;
-        const queenCost = QUEEN_UPGRADE_COST[qLvl + 1] || 0;
-
-        // Nut room (0 -> 1..10 exact table)
-        const nutLv = state.rooms.nut;
-        const nextNutSpec = NUT_STORAGE_LEVELS[nutLv + 1];
-
-        // Leaf room (0 -> 1..10: Lv.1 costs 15 mushrooms, Lv.N costs 15*N mushrooms)
-        const leafLv = state.rooms.leaf;
-        const leafCostM = LEAF_COST_M[leafLv + 1] || 0;
-
-        // Mushroom room (0 -> 1..10: Lv.1 costs 0 leaves, Lv.N costs 15*N leaves)
-        const mushLv = state.rooms.mushroom;
-        const mushCostL = MUSH_COST_L[mushLv + 1] || 0;
-
-        // Nursery (0 -> 1..10: Lv.1 costs 18 nuts, Lv.N costs 18*N nuts)
-        const nursLv = state.rooms.nursery;
-        const nurseryCostN = NURSERY_COST_N[nursLv + 1] || 0;
-
-        modalBody.innerHTML = `
-          <!-- 1. Queen's Chamber -->
-          <div class="pa-panel p-3 flex items-center justify-between gap-2">
-            <div>
-              <div class="font-extrabold text-yellow-300">👑 ${t('roomQueen')} (${t('lvl')} ${qLvl}/10)</div>
-              <div class="text-xs text-amber-100/80">${qLvl === 1 ? t('queenDescLv1') : t('queenDescSoldiers')}</div>
-            </div>
-            ${qLvl < 10
-              ? `<button id="upgQueen" class="pa-btn-amber px-3 py-2 font-bold text-xs whitespace-nowrap">${t('upgrade')} (${queenCost} 🌰)</button>`
-              : `<span class="text-xs font-extrabold text-emerald-400">${t('maxLvl')}</span>`
-            }
-          </div>
-
-          <!-- 2. Nut Storage (starts at Lv.0) -->
-          <div class="pa-panel p-3 flex items-center justify-between gap-2">
-            <div>
-              <div class="font-extrabold text-amber-300">🌰 ${t('roomNut')} (${t('lvl')} ${nutLv}/10)</div>
-              <div class="text-xs text-amber-100/80">${nutLv === 0 ? t('lockedRoom') : t('nutRoomDesc', { cap: getMaxStorage('nut') })}</div>
-            </div>
-            ${nutLv < 10
-              ? `<button id="upgNut" class="pa-btn-amber px-3 py-2 font-bold text-xs whitespace-nowrap">${nutLv === 0 ? t('build') : t('upgrade')} (${nextNutSpec.m}🍄 + ${nextNutSpec.l}🍃)</button>`
-              : `<span class="text-xs font-extrabold text-emerald-400">${t('maxLvl')}</span>`
-            }
-          </div>
-
-          <!-- 3. Leaf Storage (starts at Lv.0) -->
-          <div class="pa-panel p-3 flex items-center justify-between gap-2">
-            <div>
-              <div class="font-extrabold text-emerald-300">🍃 ${t('roomLeaf')} (${t('lvl')} ${leafLv}/10)</div>
-              <div class="text-xs text-amber-100/80">${leafLv === 0 ? t('lockedRoom') : t('leafRoomDesc', { cap: getMaxStorage('leaf') })}</div>
-            </div>
-            ${leafLv < 10
-              ? `<button id="upgLeaf" class="pa-btn-amber px-3 py-2 font-bold text-xs whitespace-nowrap">${leafLv === 0 ? t('build') : t('upgrade')} (${leafCostM} 🍄)</button>`
-              : `<span class="text-xs font-extrabold text-emerald-400">${t('maxLvl')}</span>`
-            }
-          </div>
-
-          <!-- 4. Mushroom Storage (starts at Lv.0; Lv.1 costs 0 leaves!) -->
-          <div class="pa-panel p-3 flex items-center justify-between gap-2">
-            <div>
-              <div class="font-extrabold text-rose-300">🍄 ${t('roomMushroom')} (${t('lvl')} ${mushLv}/10)</div>
-              <div class="text-xs text-amber-100/80">${mushLv === 0 ? t('lockedRoom') : t('mushroomRoomDesc', { cap: getMaxStorage('mushroom'), wcap: getMaxWorkers() })}</div>
-            </div>
-            ${mushLv < 10
-              ? `<button id="upgMush" class="pa-btn-amber px-3 py-2 font-bold text-xs whitespace-nowrap">${mushLv === 0 ? t('build') : t('upgrade')} (${mushCostL} 🍃)</button>`
-              : `<span class="text-xs font-extrabold text-emerald-400">${t('maxLvl')}</span>`
-            }
-          </div>
-
-          <!-- 5. Nursery (starts at Lv.0; +1 slot per level on top of 1 Queen slot) -->
-          <div class="pa-panel p-3 flex items-center justify-between gap-2">
-            <div>
-              <div class="font-extrabold text-sky-300">🥚 ${t('roomNursery')} (${t('lvl')} ${nursLv}/10)</div>
-              <div class="text-xs text-amber-100/80">${nursLv === 0 ? t('lockedRoom') : t('nurseryDesc', { slots: nursLv })}</div>
-            </div>
-            ${nursLv < 10
-              ? `<button id="upgNursery" class="pa-btn-amber px-3 py-2 font-bold text-xs whitespace-nowrap">${nursLv === 0 ? t('build') : t('upgrade')} (${nurseryCostN} 🌰)</button>`
-              : `<span class="text-xs font-extrabold text-emerald-400">${t('maxLvl')}</span>`
-            }
-          </div>
-        `;
-
-        const bindUpg = (id, canAfford, onPay) => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          el.onclick = () => {
-            if (!canAfford()) return showToast(t('noRes'));
-            onPay();
-            sound.playUpgrade();
-            updateHudValues();
-            renderModalContent();
-          };
-        };
-
-        bindUpg('upgQueen', () => state.resources.nut >= queenCost, () => {
-          state.resources.nut -= queenCost;
-          state.rooms.queen++;
-          refreshSoldierStats();
-        });
-        bindUpg('upgNut', () => nextNutSpec && state.resources.mushroom >= nextNutSpec.m && state.resources.leaf >= nextNutSpec.l, () => {
-          state.resources.mushroom -= nextNutSpec.m;
-          state.resources.leaf -= nextNutSpec.l;
-          state.rooms.nut++; growNodes('nut');
-        });
-        bindUpg('upgLeaf', () => state.resources.mushroom >= leafCostM, () => {
-          state.resources.mushroom -= leafCostM;
-          state.rooms.leaf++; growNodes('leaf');
-        });
-        bindUpg('upgMush', () => state.resources.leaf >= mushCostL, () => {
-          state.resources.leaf -= mushCostL;
-          state.rooms.mushroom++; growNodes('mushroom');
-        });
-        bindUpg('upgNursery', () => state.resources.nut >= nurseryCostN, () => {
-          state.resources.nut -= nurseryCostN;
-          state.rooms.nursery++;
-        });
+        const ru = state.settings.lang === 'ru', T = (a, b) => ru ? a : b;
+        const ROOMS = [['queen', '👑', 'roomQueen', 'text-yellow-300'], ['mushroom', '🍄', 'roomMushroom', 'text-rose-300'], ['leaf', '🍃', 'roomLeaf', 'text-emerald-300'], ['nut', '🌰', 'roomNut', 'text-amber-300'], ['nursery', '🥚', 'roomNursery', 'text-sky-300']];
+        if (!colonyView) {
+          modalBody.innerHTML = ROOMS.map(([id, ic, key, col]) => `
+            <button data-croom="${id}" class="pa-btn w-full py-3 px-3 flex items-center gap-3 text-left">
+              <span class="text-2xl">${ic}</span>
+              <span class="flex-1"><span class="block font-extrabold ${col}">${t(key)}</span><span class="block text-[11px] text-amber-100/70">${t('lvl')} ${state.rooms[id]}/10${state.rooms[id] === 0 ? ' · ' + T('не построена', 'not built') : ''}</span></span>
+              <span class="text-amber-300 text-lg">›</span>
+            </button>`).join('');
+        } else {
+          const id = colonyView, def = ROOMS.find(r => r[0] === id), lvl = state.rooms[id], maxed = lvl >= 10;
+          const cost = roomCost(id), icons = { leaf: '🍃', mushroom: '🍄', nut: '🌰' };
+          const entries = cost ? Object.entries(cost).filter(([k, v]) => v > 0) : [];
+          const costHtml = maxed ? `<span class="text-xs font-extrabold text-emerald-400">${t('maxLvl')}</span>`
+            : entries.length ? entries.map(([k, v]) => `<span class="px-2 py-1 rounded bg-black/40 text-xs font-bold ${state.resources[k] >= v ? 'text-emerald-300' : 'text-rose-300'}">${icons[k]} ${state.resources[k]} / ${v}</span>`).join(' ')
+            : `<span class="text-xs font-bold text-emerald-300">${T('Бесплатно', 'Free')}</span>`;
+          const rows = roomGives(id, lvl).map(([lab, cur, nxt]) => `<div class="flex justify-between gap-2 text-xs"><span class="text-amber-100/80">${lab}</span><span class="font-bold text-amber-200">${cur}${maxed ? '' : ` <span class="text-emerald-300">→ ${nxt}</span>`}</span></div>`).join('');
+          modalBody.innerHTML = `
+            <button data-cback="1" class="pa-btn px-3 py-1.5 text-xs font-extrabold self-start">← ${t('colony')}</button>
+            <div class="font-extrabold ${def[3]} text-base">${def[1]} ${t(def[2])} (${t('lvl')} ${lvl}/10)</div>
+            <canvas id="roomPreview" width="360" height="290" class="block w-full rounded border-2 border-amber-950"></canvas>
+            <div class="pa-panel p-3 space-y-1.5"><div class="font-bold text-amber-200 text-sm">${T('Что даёт', 'What it gives')}</div>${rows}</div>
+            <div class="pa-panel p-3 space-y-2">
+              <div class="font-bold text-amber-200 text-sm">${maxed ? '' : (lvl === 0 ? T('Нужно для постройки', 'Needed to build') : T('Нужно для улучшения', 'Needed to upgrade'))}</div>
+              <div class="flex flex-wrap gap-1.5">${costHtml}</div>
+              ${maxed ? '' : `<button data-upg="${id}" class="pa-btn-amber w-full py-2.5 font-extrabold text-sm">${lvl === 0 ? T('Построить', 'Build') : T('Улучшить', 'Upgrade')}</button>`}
+            </div>`;
+          drawRoomPreview(document.getElementById('roomPreview'), id);
+        }
       }
 
       // 2. WORKERS (No "(15s)", no "0/41", no nursery queue, direct number input instead of +/-)
@@ -5213,10 +5299,7 @@
 
           <div class="pa-panel p-3 space-y-2">
             <div class="font-bold text-amber-200">${t('assignTitle')}</div>
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-xs text-amber-100/80">${t('unassigned')}: <b id="freeAntsCountVal">${unassignedCount}</b></div>
-              <button id="btnQueueWorker" class="pa-btn-green px-3 py-2 rounded-lg font-extrabold text-xs">+1 (1 🍄)</button>
-            </div>
+            \1
             ${['leaf', 'mushroom', 'nut'].map(rType => {
               const icon = rType === 'leaf' ? '🍃' : rType === 'mushroom' ? '🍄' : '🌰';
               const label = rType === 'leaf' ? t('leaves') : rType === 'mushroom' ? t('mushrooms') : t('nuts');
@@ -5233,17 +5316,6 @@
             }).join('')}
           </div>
         `;
-
-        document.getElementById('btnQueueWorker').onclick = () => {
-          if (state.hatchQueue.length >= slotsMax) return showToast(t('nurseryFull'));
-          if (workers.length + queuedWorkers >= getMaxWorkers()) return showToast(t('workerLimit'));
-          if (state.resources.mushroom < 1) return showToast(t('need1Mush'));
-          state.resources.mushroom -= 1;
-          state.hatchQueue.push({ type: 'worker', laid: false, age: 0, total: hatchTotal('worker') });
-          sound.playClick();
-          updateHudValues();
-          renderModalContent();
-        };
 
         document.querySelectorAll('.assign-num-input').forEach(inp => {
           const applyInput = () => {
@@ -5429,54 +5501,53 @@
 
         const curScalePct = Math.round((state.settings.controlScale || 1) * 100);
 
-        modalBody.innerHTML = `
-          <!-- Language Selector Grid (33 Languages) -->
-          <div class="pa-panel p-3 space-y-2">
-            <div class="font-bold text-amber-200">${t('langLabel')}</div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-40 overflow-y-auto pa-scroll pr-1">
-              ${LANG_ORDER.map(code => `
-                <button data-lang="${code}" class="lang-choice-btn ${state.settings.lang === code ? 'pa-btn-amber' : 'pa-btn'} py-1.5 px-2 text-xs font-bold">
-                  ${I18N[code].name}
-                </button>
-              `).join('')}
-            </div>
-          </div>
-
-          <!-- Controls Mode, Size & Position -->
+        const ru = state.settings.lang === 'ru', T = (a, b) => ru ? a : b;
+        const tabs = [['sound', '🔊', T('Звук', 'Sound')], ['screen', '🖥️', T('Экран', 'Screen')], ['controls', '🎮', T('Управление', 'Controls')], ['lang', '🌐', T('Язык', 'Language')], ['account', '👤', T('Аккаунт', 'Account')]];
+        if (isAdmin()) tabs.push(['dev', '🛠️', T('Разработчик', 'Developer')]);
+        if (!tabs.some(x => x[0] === settingsTab)) settingsTab = 'sound';
+        const toggleHtml = list => list.map(r => `
+          <div class="pa-panel p-3 flex items-center justify-between gap-3">
+            <div class="font-bold text-amber-200">${r.label}</div>
+            <div data-setting="${r.key}" class="setting-toggle pa-switch ${r.val ? 'active' : ''}"><div class="pa-switch-knob"></div></div>
+          </div>`).join('');
+        let section = '';
+        if (settingsTab === 'sound') section = toggleHtml(toggles.filter(r => ['music', 'sfx'].includes(r.key)));
+        else if (settingsTab === 'screen') section = toggleHtml(toggles.filter(r => ['fps', 'zoomEnabled', 'fullscreen'].includes(r.key)));
+        else if (settingsTab === 'controls') section = `
           <div class="pa-panel p-3 space-y-2.5">
             <div class="font-bold text-amber-200">${t('ctrlLabel')}</div>
             <div class="grid grid-cols-3 gap-1.5">
               ${[['joystick', 'ctrlJoystick'], ['tap', 'ctrlTap'], ['arrows', 'ctrlArrows']].map(([m, k]) => `
                 <button data-cmode="${m}" class="cmode-btn ${state.settings.controlMode === m ? 'pa-btn-amber' : 'pa-btn'} py-1.5 px-2 text-xs font-bold">${t(k)}</button>`).join('')}
             </div>
-
             <div class="pt-1 space-y-1">
-              <div class="flex justify-between text-xs font-bold text-amber-100">
-                <span>${t('ctrlSizeLabel')}</span>
-                <span id="ctrlScalePctVal" class="text-amber-300">${curScalePct}%</span>
-              </div>
+              <div class="flex justify-between text-xs font-bold text-amber-100"><span>${t('ctrlSizeLabel')}</span><span id="ctrlScalePctVal" class="text-amber-300">${curScalePct}%</span></div>
               <input id="ctrlScaleSlider" type="range" min="60" max="160" step="5" value="${curScalePct}" class="w-full accent-amber-400 cursor-pointer" />
             </div>
-
             ${state.screen === 'game' ? `
               <div class="grid grid-cols-2 gap-1.5 pt-1">
                 <button id="btnMoveControls" class="pa-btn-amber py-2 px-2 text-xs font-extrabold">${t('ctrlMoveBtn')}</button>
                 <button id="btnResetControls" class="pa-btn py-2 px-2 text-xs font-bold">${t('ctrlResetBtn')}</button>
-              </div>
-            ` : ''}
-          </div>
-
-          ${toggles.map(r => `
-            <div class="pa-panel p-3 flex items-center justify-between gap-3">
-              <div class="font-bold text-amber-200">${r.label}</div>
-              <div data-setting="${r.key}" class="setting-toggle pa-switch ${r.val ? 'active' : ''}">
-                <div class="pa-switch-knob"></div>
-              </div>
+              </div>` : ''}
+          </div>`;
+        else if (settingsTab === 'lang') section = `
+          <div class="pa-panel p-3 space-y-2">
+            <div class="font-bold text-amber-200">${t('langLabel')} (${LANG_ORDER.length})</div>
+            <input id="langSearch" placeholder="${T('Поиск языка…', 'Search language…')}" class="w-full px-2 py-1.5 rounded-lg bg-[#1a1008] border-2 border-amber-800 text-sm text-white focus:outline-none focus:border-amber-400" />
+            <div id="langGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-72 overflow-y-auto pa-scroll pr-1">
+              ${LANG_ORDER.map(code => `<button data-lang="${code}" data-q="${(I18N[code].name + ' ' + code).toLowerCase()}" class="lang-choice-btn ${state.settings.lang === code ? 'pa-btn-amber' : 'pa-btn'} py-1.5 px-2 text-xs font-bold">${I18N[code].name}</button>`).join('')}
             </div>
-          `).join('')}
-          ${accountSectionHtml()}
-        `;
+          </div>`;
+        else if (settingsTab === 'account') section = accountSectionHtml();
+        else if (settingsTab === 'dev' && isAdmin()) section = devSectionHtml();
+        modalBody.innerHTML = `
+          <div class="flex gap-1.5 overflow-x-auto pa-scroll pb-1">
+            ${tabs.map(([k, ic, lab]) => `<button data-stab="${k}" class="${settingsTab === k ? 'pa-btn-amber' : 'pa-btn'} px-2.5 py-1.5 text-xs font-extrabold whitespace-nowrap">${ic} ${lab}</button>`).join('')}
+          </div>
+          ${section}`;
         bindAccountSection();
+        { const ls = document.getElementById('langSearch');
+          if (ls) ls.oninput = () => { const q = ls.value.trim().toLowerCase(); document.querySelectorAll('#langGrid .lang-choice-btn').forEach(b => { b.style.display = !q || b.dataset.q.includes(q) ? '' : 'none'; }); }; }
 
         document.querySelectorAll('.lang-choice-btn').forEach(btn => {
           btn.onclick = () => {
@@ -5565,7 +5636,7 @@
 
 
     // ==================== SAVE SYSTEM (profiles / "accounts" stored in this browser) ====================
-    const SAVE_VERSION = 2, SAVE_PREFIX = 'antempire_save_', PROFILE_KEY = 'antempire_profile';
+    const SAVE_VERSION = 3, SAVE_PREFIX = 'antempire_save_', PROFILE_KEY = 'antempire_profile';
     let profileName = 'Player', lastSaveTime = 0;
     const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
     const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
@@ -5621,7 +5692,7 @@
     }
 
     function saveGame() {
-      if (state.screen !== 'game') return;
+      if (state.screen !== 'game' || !currentAccount) return;
       if (lsSet(SAVE_PREFIX + profileName, JSON.stringify(buildSave()))) lastSaveTime = Date.now();
     }
     function loadProfile(name) {
@@ -5634,30 +5705,129 @@
       try { const o = JSON.parse(decodeURIComponent(escape(atob(code.trim())))); resetProgress(); const ok = applySave(o.save); if (ok) saveGame(); return ok; }
       catch (e) { return false; }
     }
+    // ---------- accounts (registered locally on this device) ----------
+    const ACC_KEY = 'antempire_accounts', SESSION_KEY = 'antempire_session';
+    const ADMIN_H1 = 'd7d14a82cb3f46b2bc69b60aa6d08e90617063fc623bcc26f11d1b28e0d48231', ADMIN_H2 = 'fbd1660213d8c0ff429';          // hashes of the developer key (the key itself is not in the file)
+    let currentAccount = null;
+    const devState = { god: false };
+    const isAdmin = () => Boolean(currentAccount && currentAccount.name === 'Admin' && currentAccount.admin);
+    const getAccounts = () => { try { return JSON.parse(lsGet(ACC_KEY) || '{}'); } catch (e) { return {}; } };
+    const setAccounts = o => lsSet(ACC_KEY, JSON.stringify(o));
+    function fbHash(str) {
+      let h1 = 0x811c9dc5, h2 = 0x1b873593;
+      for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 16777619) >>> 0; h2 = Math.imul(h2 + c, 2246822519) >>> 0; h2 = (h2 ^ (h2 >>> 13)) >>> 0; }
+      return 'f' + h1.toString(16) + h2.toString(16) + str.length;
+    }
+    async function hashStr(str) {
+      try { if (window.crypto && crypto.subtle) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join(''); } } catch (e) {}
+      return fbHash(str);
+    }
+    function legacySaves() {                                  // progress saved by older versions (before accounts)
+      const out = [], accs = getAccounts();
+      try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(SAVE_PREFIX)) { const n = k.slice(SAVE_PREFIX.length); if (!accs[n]) out.push(n); } } } catch (e) {}
+      return out;
+    }
+    function updateNamePlate() { const el = document.getElementById('hudNameText'); if (el) el.textContent = currentAccount ? currentAccount.name : '—'; }
+    function startGame() {
+      sound.init();
+      state.screen = 'game';
+      document.getElementById('mainMenu').classList.add('hidden');
+      document.getElementById('gameHud').classList.remove('hidden');
+      resizeCanvas(); applySettingsToDom(); applyLocalization(); updateNamePlate(); updateHudValues();
+    }
+    function loginAs(name, isAdminAcc) {
+      currentAccount = { name, admin: Boolean(isAdminAcc) };
+      profileName = name; lsSet(PROFILE_KEY, name); lsSet(SESSION_KEY, name);
+      resetProgress(); loadProfile(name);
+      document.getElementById('authScreen').classList.add('hidden');
+      startGame();
+    }
+    let authMode = 'register';
+    function showAuth(mode) {
+      authMode = mode || (Object.keys(getAccounts()).length ? 'login' : 'register');
+      const ru = state.settings.lang === 'ru', T = (a, b) => ru ? a : b, reg = authMode === 'register', legacy = legacySaves();
+      const set = (id, v) => { document.getElementById(id).textContent = v; };
+      set('authTitle', reg ? T('Регистрация аккаунта', 'Create account') : T('Вход в аккаунт', 'Sign in'));
+      set('authTabReg', T('Регистрация', 'Register')); set('authTabLogin', T('Вход', 'Sign in'));
+      set('authSubmit', reg ? T('Создать аккаунт', 'Create account') : T('Войти', 'Sign in'));
+      set('authCancel', T('Назад', 'Back'));
+      document.getElementById('authName').placeholder = T('Ник (3–16 символов)', 'Nickname (3–16 chars)');
+      document.getElementById('authPass').placeholder = T('Пароль (от 4 символов)', 'Password (4+ chars)');
+      document.getElementById('authPass2').placeholder = T('Повторите пароль', 'Repeat password');
+      document.getElementById('authAdminKey').placeholder = T('Ключ разработчика', 'Developer key');
+      document.getElementById('authPass2').classList.toggle('hidden', !reg);
+      const lw = document.getElementById('authLegacyWrap');
+      lw.classList.toggle('hidden', !(reg && legacy.length));
+      document.getElementById('authLegacy').innerHTML = `<option value="">${T('— не переносить —', '— do not import —')}</option>` + legacy.map(n => `<option value="${n.replace(/"/g, '')}">${n}</option>`).join('');
+      document.getElementById('authLegacyLabel').textContent = T('Перенести прежний прогресс из сохранения:', 'Import earlier progress from save:');
+      document.getElementById('authTabReg').className = (reg ? 'pa-btn-amber' : 'pa-btn') + ' flex-1 py-2 text-xs font-extrabold';
+      document.getElementById('authTabLogin').className = (reg ? 'pa-btn' : 'pa-btn-amber') + ' flex-1 py-2 text-xs font-extrabold';
+      document.getElementById('authMsg').textContent = '';
+      document.getElementById('authAdminKey').classList.add('hidden');
+      document.getElementById('authScreen').classList.remove('hidden');
+    }
+    async function submitAuth() {
+      const ru = state.settings.lang === 'ru', T = (a, b) => ru ? a : b, msg = m => { document.getElementById('authMsg').textContent = m; };
+      const name = document.getElementById('authName').value.trim(), pass = document.getElementById('authPass').value, accs = getAccounts();
+      if (authMode === 'login') {
+        const acc = accs[name];
+        if (!acc) return msg(T('Такого аккаунта нет', 'No such account'));
+        if (await hashStr(name + ':' + acc.salt + ':' + pass) !== acc.hash) return msg(T('Неверный пароль', 'Wrong password'));
+        return loginAs(name, acc.admin);
+      }
+      if (!/^[\p{L}\p{N}_.\-]{3,16}$/u.test(name)) return msg(T('Ник: 3–16 символов (буквы, цифры, _ . -)', 'Nickname: 3–16 chars (letters, digits, _ . -)'));
+      if (pass.length < 4) return msg(T('Пароль слишком короткий (от 4 символов)', 'Password is too short (4+ chars)'));
+      if (pass !== document.getElementById('authPass2').value) return msg(T('Пароли не совпадают', 'Passwords do not match'));
+      if (Object.keys(accs).some(n => n.toLowerCase() === name.toLowerCase())) return msg(T('Этот ник уже занят', 'This nickname is taken'));
+      let admin = false;
+      if (name.toLowerCase() === 'admin') {                          // the nickname Admin is reserved: needs the developer key
+        const kEl = document.getElementById('authAdminKey'); kEl.classList.remove('hidden');
+        const k = kEl.value;
+        if (name !== 'Admin' || !k) return msg(T('Ник Admin зарезервирован: введите ключ разработчика', 'The nickname Admin is reserved: enter the developer key'));
+        const hk = 'antempire-admin:' + k;
+        if ((await hashStr(hk)) !== ADMIN_H1 && fbHash(hk) !== ADMIN_H2) return msg(T('Неверный ключ разработчика', 'Wrong developer key'));
+        admin = true;
+      }
+      const salt = Math.random().toString(36).slice(2, 10), hash = await hashStr(name + ':' + salt + ':' + pass);
+      accs[name] = { salt, hash, created: Date.now(), admin }; setAccounts(accs);
+      const lg = document.getElementById('authLegacy').value;
+      if (lg && lg !== name) { const raw = lsGet(SAVE_PREFIX + lg); if (raw) lsSet(SAVE_PREFIX + name, raw); }   // keep the old progress
+      loginAs(name, admin);
+    }
+    function wireAuth() {
+      document.getElementById('authTabReg').onclick = () => showAuth('register');
+      document.getElementById('authTabLogin').onclick = () => showAuth('login');
+      document.getElementById('authSubmit').onclick = submitAuth;
+      document.getElementById('authCancel').onclick = () => document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('authName').addEventListener('input', () => {
+        const isA = document.getElementById('authName').value.trim().toLowerCase() === 'admin' && authMode === 'register';
+        document.getElementById('authAdminKey').classList.toggle('hidden', !isA);
+      });
+    }
+
     function accountSectionHtml() {
       const ru = state.settings.lang === 'ru', T = (a, b) => ru ? a : b;
       const when = lastSaveTime ? new Date(lastSaveTime).toLocaleTimeString() : '—';
       return `
         <div class="pa-panel p-3 space-y-2">
-          <div class="font-bold text-amber-200">👤 ${T('Аккаунт (профиль)', 'Account (profile)')}</div>
-          <div class="text-[11px] text-amber-100/70">${T('Прогресс сохраняется автоматически в этом браузере под именем профиля. Чтобы перенести на другое устройство — «Экспорт» и «Импорт».', 'Progress autosaves in this browser under the profile name. To move it to another device use Export / Import.')}</div>
-          <div class="flex gap-2">
-            <input id="profileNameInput" maxlength="20" value="${profileName.replace(/"/g, '')}" class="flex-1 min-w-0 px-2 py-1.5 rounded-lg bg-[#1a1008] border-2 border-amber-800 text-sm text-white focus:outline-none focus:border-amber-400" />
-            <button id="btnProfileSwitch" class="pa-btn-green px-3 py-1.5 rounded-lg text-xs font-extrabold">${T('Войти', 'Sign in')}</button>
-          </div>
+          <div class="font-bold text-amber-200">👤 ${currentAccount ? currentAccount.name : '—'}${isAdmin() ? ' · Admin' : ''}</div>
+          <div class="text-[11px] text-amber-100/70">${T('Аккаунт и прогресс хранятся в этом браузере и сохраняются автоматически. Для переноса на другое устройство — «Экспорт» и «Импорт».', 'Account and progress are stored in this browser and autosave. To move to another device use Export / Import.')}</div>
           <div class="flex gap-2 flex-wrap">
             <button id="btnSaveNow" class="pa-btn px-3 py-1.5 text-xs font-extrabold">💾 ${T('Сохранить', 'Save')}</button>
             <button id="btnExportSave" class="pa-btn px-3 py-1.5 text-xs font-extrabold">📤 ${T('Экспорт', 'Export')}</button>
             <button id="btnImportSave" class="pa-btn px-3 py-1.5 text-xs font-extrabold">📥 ${T('Импорт', 'Import')}</button>
+            <button id="btnLogout" class="pa-btn px-3 py-1.5 text-xs font-extrabold">🚪 ${T('Выйти', 'Sign out')}</button>
           </div>
           <textarea id="saveCodeBox" rows="3" placeholder="${T('Код сохранения', 'Save code')}" class="w-full px-2 py-1.5 rounded-lg bg-[#1a1008] border-2 border-amber-800 text-[10px] text-white focus:outline-none"></textarea>
           <div id="saveStatus" class="text-[11px] text-amber-100/60">${T('Последнее сохранение', 'Last save')}: ${when}</div>
         </div>`;
     }
     function bindAccountSection() {
+      const sv = document.getElementById('btnSaveNow');
+      if (!sv) return;
       const ru = state.settings.lang === 'ru', T = (a, b) => ru ? a : b;
       const st = msg => { const el = document.getElementById('saveStatus'); if (el) el.textContent = msg; };
-      document.getElementById('btnSaveNow').onclick = () => { sound.playClick(); saveGame(); st(T('Сохранено', 'Saved') + ' ✓'); };
+      sv.onclick = () => { sound.playClick(); saveGame(); st(T('Сохранено', 'Saved') + ' ✓'); };
       document.getElementById('btnExportSave').onclick = () => {
         sound.playClick(); const code = exportCode(); document.getElementById('saveCodeBox').value = code;
         try { navigator.clipboard.writeText(code); st(T('Код скопирован', 'Code copied')); } catch (e) { st(T('Скопируйте код вручную', 'Copy the code manually')); }
@@ -5666,18 +5836,42 @@
         sound.playClick(); const ok = importCode(document.getElementById('saveCodeBox').value);
         st(ok ? T('Прогресс загружен ✓', 'Progress loaded ✓') : T('Неверный код', 'Invalid code')); if (ok) { updateHudValues(); applySettingsToDom(); }
       };
-      document.getElementById('btnProfileSwitch').onclick = () => {
-        sound.playClick();
-        const name = (document.getElementById('profileNameInput').value || '').trim().slice(0, 20) || 'Player';
-        if (name === profileName) return st(T('Этот профиль уже активен', 'This profile is already active'));
-        saveGame(); profileName = name; lsSet(PROFILE_KEY, name);
-        resetProgress();
-        const had = loadProfile(name);
-        if (!had) saveGame();
-        updateHudValues(); applySettingsToDom(); applyLocalization();
-        st(had ? T('Профиль загружен ✓', 'Profile loaded ✓') : T('Новый профиль создан ✓', 'New profile created ✓'));
-      };
+      document.getElementById('btnLogout').onclick = () => { saveGame(); lsSet(SESSION_KEY, ''); location.reload(); };
     }
+
+    // ---------- developer tools (only for the account named Admin) ----------
+    function devSectionHtml() {
+      const ru = state.settings.lang === 'ru', T = (a, b) => ru ? a : b;
+      const b = (k, label) => `<button data-dev="${k}" class="pa-btn px-2 py-2 text-xs font-bold">${label}</button>`;
+      return `<div class="pa-panel p-3 space-y-2">
+        <div class="font-bold text-amber-200">🛠️ ${T('Разработчик / Админ', 'Developer / Admin')}</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          ${b('res', T('+1000 ресурсов', '+1000 resources'))}${b('rooms', T('Комнаты на макс.', 'Max all rooms'))}
+          ${b('workers', T('+10 рабочих', '+10 workers'))}${b('soldiers', T('+10 солдат', '+10 soldiers'))}
+          ${b('spider', T('Вызвать паука', 'Spawn spider'))}${b('killspider', T('Убрать паука', 'Remove spider'))}
+          ${b('day', T('Сделать день', 'Set day'))}${b('night', T('Сделать ночь', 'Set night'))}
+          ${b('quests', T('Забрать все задания', 'Claim all quests'))}${b('god', T('Бессмертие: ', 'God mode: ') + (devState.god ? 'ON' : 'OFF'))}
+          ${b('home', T('Телепорт к королеве', 'Teleport to queen'))}${b('reset', T('Сбросить прогресс', 'Reset progress'))}
+        </div></div>`;
+    }
+    function devAction(k) {
+      if (!isAdmin()) return;
+      sound.playClick();
+      if (k === 'res') for (const r of ['leaf', 'mushroom', 'nut']) addResourceCapped(r, 1000);
+      else if (k === 'rooms') { for (const r of Object.keys(state.rooms)) state.rooms[r] = 10; refreshSoldierStats(); ['leaf', 'mushroom', 'nut'].forEach(growNodes); }
+      else if (k === 'workers') for (let i = 0; i < 10 && workers.length < getMaxWorkers(); i++) createWorkerAnt();
+      else if (k === 'soldiers') for (let i = 0; i < 10 && soldiers.length < MAX_SOLDIERS_CAP; i++) createSoldierAnt();
+      else if (k === 'spider') { if (!raiderBeetle) spawnRaiderBeetle(); }
+      else if (k === 'killspider') raiderBeetle = null;
+      else if (k === 'day') state.environment.cycleTime = 10;
+      else if (k === 'night') state.environment.cycleTime = DAY_DURATION + SUNSET_DURATION + 5;
+      else if (k === 'quests') { for (const q of state.quests) if (!q.claimed && (state.rooms[q.room || 'mushroom'] >= q.targetLv)) { q.claimed = true; for (const [r, n] of Object.entries(q.reward)) addResourceCapped(r, n); } }
+      else if (k === 'god') devState.god = !devState.god;
+      else if (k === 'home') { state.location = 'anthill'; player.x = anthillRooms[1].x + 40; player.y = anthillRooms[1].y + 70; sound.updateMusicLoop(); }
+      else if (k === 'reset') { resetProgress(); }
+      updateHudValues(); renderModalContent();
+    }
+
     function startAutosave() {
       setInterval(saveGame, 5000);
       window.addEventListener('pagehide', saveGame);
@@ -5685,8 +5879,10 @@
     }
 
     window.onload = function () {
-      profileName = lsGet(PROFILE_KEY) || 'Player';
-      loadProfile(profileName);                    // continue where the player stopped
+      wireAuth();
+      { const ses = lsGet(SESSION_KEY), accs = getAccounts();          // stay signed in
+        if (ses && accs[ses]) { currentAccount = { name: ses, admin: Boolean(accs[ses].admin) }; profileName = ses; loadProfile(ses); } }
+      updateNamePlate();
       startAutosave();
       applySettingsToDom();
       applyLocalization();
