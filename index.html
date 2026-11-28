@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Ant Empery — Alpha 0.1</title>
+  <title>ANT EMPIRE — Pixel Colony Edition</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -188,42 +188,35 @@
   <!-- Main Game Canvas -->
   <canvas id="gameCanvas"></canvas>
 
-  <!-- ====  <!-- ==================== MAIN MENU (TITLE SCREEN) ==================== -->
+  <!-- ==================== MAIN MENU (TITLE SCREEN) ==================== -->
   <div id="mainMenu" class="fixed inset-0 z-50 flex flex-col items-center justify-between p-4 sm:p-8 pointer-events-auto">
-    <div class="fixed bottom-2 right-3 text-xs sm:text-sm font-bold text-amber-200/90 drop-shadow-[0_1px_0_#000] pointer-events-none">Alpha 0.1</div>
-    <div class="mt-3 sm:mt-6 text-center flex flex-col items-center">
+    <div class="fixed bottom-2 right-3 text-xs sm:text-sm font-bold text-amber-200/90 drop-shadow-[0_1px_0_#000] pointer-events-none">Alpha 1.1</div>
+    <div class="mt-2 sm:mt-4 text-center flex flex-col items-center">
       <h1 class="pixel-font text-2xl sm:text-5xl md:text-6xl text-amber-300 tracking-wider drop-shadow-[0_5px_0_#2b1404]"
           style="-webkit-text-stroke: 2px #2b1404;">
-        ANT EMPERY
+        ANT EMPIRE
       </h1>
-    </div>
-
-    <!-- Account Registration Panel on Play -->
-    <div id="registerPanel" class="hidden pa-panel-dark w-full max-w-sm p-5 space-y-3 text-center">
-      <div class="pixel-font text-xs sm:text-sm text-amber-300" id="txtRegTitle">РЕГИСТРАЦИЯ АККАУНТА</div>
-      <div class="text-xs text-amber-100/80" id="txtRegDesc">Введите имя аккаунта для сохранения прогресса:</div>
-      <input id="regAccountInput" type="text" maxlength="20" placeholder="Имя игрока..."
-        class="w-full px-3 py-2.5 rounded-xl bg-[#1a1008] border-2 border-amber-700 text-sm text-white font-bold text-center focus:outline-none focus:border-amber-400" />
-      <div class="flex gap-2 pt-1">
-        <button id="btnRegBack" class="pa-btn flex-1 py-2.5 px-3 text-xs font-bold">◀ <span id="txtRegBack">Назад</span></button>
-        <button id="btnRegConfirm" class="pa-btn-green flex-1 py-2.5 px-3 rounded-lg text-xs font-extrabold">✔ <span id="txtRegStart">Войти</span></button>
-      </div>
     </div>
 
     <div class="flex-1"></div>
 
-    <div id="menuPlayActions" class="mb-4 sm:mb-8 flex flex-col items-center gap-2.5 w-full max-w-sm">
+    <div class="mb-4 sm:mb-8 flex flex-col items-center gap-2.5 w-full max-w-sm">
       <button id="btnPlay" class="pa-btn-green pixel-font w-full py-4 sm:py-5 px-6 rounded-2xl text-lg sm:text-2xl tracking-wide flex items-center justify-center gap-3">
         <span>▶</span>
         <span id="txtPlayBtn">Играть</span>
       </button>
-      <button id="btnMenuFullscreen" class="pa-btn w-full py-2.5 px-3 text-xs font-bold flex items-center justify-center gap-1.5">
-        <span>⛶</span><span id="txtMenuFull">Экран</span>
-      </button>
+      <div class="grid grid-cols-2 gap-2 w-full">
+        <button id="btnMenuSettings" class="pa-btn py-2.5 px-2 text-xs font-bold flex items-center justify-center gap-1">
+          <span>⚙️</span><span id="txtMenuSettings">Настройки</span>
+        </button>
+        <button id="btnMenuFullscreen" class="pa-btn py-2.5 px-2 text-xs font-bold flex items-center justify-center gap-1">
+          <span>⛶</span><span id="txtMenuFull">Экран</span>
+        </button>
+      </div>
     </div>
   </div>
 
-================ IN-GAME HUD ==================== -->
+  <!-- ==================== IN-GAME HUD ==================== -->
   <div id="gameHud" class="hidden fixed inset-0 z-20 pointer-events-none">
 
     <!-- TOP-LEFT CLUSTER: Resource Pill + Ants Pill + 2 Left Menu Buttons (Colony & Workers) -->
@@ -253,12 +246,6 @@
             <span id="resNutValue" class="pixel-font text-[10px] text-white">0/0</span>
           </div>
         </div>
-      </div>
-
-      <!-- 1.5 PLAYER NAME PILL -->
-      <div class="pa-panel px-2.5 py-1 flex items-center gap-1.5 pointer-events-auto">
-        <span class="text-xs leading-none">👤</span>
-        <span id="hudPlayerName" class="text-xs font-extrabold text-amber-300">Player</span>
       </div>
 
       <!-- 2. COMPACT ANTS PILL -->
@@ -350,6 +337,8 @@
         </div>
       </div>
 
+      <button id="btnRallyArmy" class="pa-btn-amber absolute left-full bottom-0 ml-2 w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center text-2xl shadow-md" style="border-radius:10px">📯<span id="rallyText" class="hidden"></span><span id="rallyBadge" class="hidden absolute -top-2 -right-2 min-w-[22px] h-[22px] px-1 rounded-full bg-black border-2 border-amber-400 text-[11px] font-extrabold text-amber-200 flex items-center justify-center pointer-events-none">0</span></button>
+
       <!-- Directional Arrows Pad -->
       <div id="dpadZone" class="hidden grid grid-cols-3 gap-1 w-36">
         <span></span><button data-dir="up" class="dpad-btn pa-btn h-11 text-lg font-extrabold">▲</button><span></span>
@@ -357,9 +346,6 @@
         <span></span><button data-dir="down" class="dpad-btn pa-btn h-11 text-lg font-extrabold">▼</button><span></span>
       </div>
     </div>
-
-    <!-- SEPARATE RALLY ARMY BUTTON (Not dragged with joystick/arrows, protected from overlap) -->
-    <button id="btnRallyArmy" class="fixed bottom-4 left-44 sm:left-48 z-30 pa-btn-amber w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center text-2xl shadow-md pointer-events-auto" style="border-radius:10px">📯<span id="rallyText" class="hidden"></span><span id="rallyBadge" class="hidden absolute -top-2 -right-2 min-w-[22px] h-[22px] px-1 rounded-full bg-black border-2 border-amber-400 text-[11px] font-extrabold text-amber-200 flex items-center justify-center pointer-events-none">0</span></button>
 
     <!-- CONTROL LAYOUT EDIT BANNER (Shown when player drags controls into custom position) -->
     <div id="ctrlEditBanner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-40 pa-panel-dark px-4 py-2.5 flex items-center gap-3 pointer-events-auto shadow-2xl">
@@ -2316,152 +2302,13 @@
       sn: { name: 'chiShona', play: 'Tamba', settings: 'Zvirongwa', colony: 'Koloni', workers: 'Vashandi', army: 'Mauto', quests: 'Mabasa', bestiary: 'Bestiary', colonyTitle: 'Koloni', workersTitle: 'Vashandi', armyTitle: 'Mauto', questsTitle: 'Mabasa', settingsTitle: 'Zvirongwa' },
       st: { name: 'Sesotho', play: 'Bapala', settings: 'Litlhophiso', colony: 'Kolone', workers: 'Basebetsi', army: 'Sesole', quests: 'Mesebetsi', bestiary: 'Bestiary', colonyTitle: 'Kolone', workersTitle: 'Basebetsi', armyTitle: 'Sesole', questsTitle: 'Mesebetsi', settingsTitle: 'Litlhophiso' },
       yi: { name: 'ייִדיש', play: 'שפּיל', settings: 'סעטינגס', colony: 'קאָלאָניע', workers: 'אַרבעטער', army: 'אַרמיי', quests: 'מיסיעס', bestiary: 'בעסטיאַריום', colonyTitle: 'קאָלאָניע', workersTitle: 'אַרבעטער', armyTitle: 'אַרמיי', questsTitle: 'מיסיעס', settingsTitle: 'סעטינגס' }
-    ,
-      l001: { name: 'Abkhazian' },
-      l002: { name: 'Afar' },
-      l003: { name: 'Akan' },
-      l004: { name: 'Aragonese' },
-      l005: { name: 'Assamese' },
-      l006: { name: 'Avaric' },
-      l007: { name: 'Avestan' },
-      l008: { name: 'Aymara' },
-      l009: { name: 'Bambara' },
-      l010: { name: 'Bashkir' },
-      l011: { name: 'Basque' },
-      l012: { name: 'Bislama' },
-      l013: { name: 'Bosnian' },
-      l014: { name: 'Breton' },
-      l015: { name: 'Burmese' },
-      l016: { name: 'Central Khmer' },
-      l017: { name: 'Chamorro' },
-      l018: { name: 'Chechen' },
-      l019: { name: 'Chichewa' },
-      l020: { name: 'Chuvash' },
-      l021: { name: 'Cornish' },
-      l022: { name: 'Corsican' },
-      l023: { name: 'Cree' },
-      l024: { name: 'Croatian' },
-      l025: { name: 'Divehi' },
-      l026: { name: 'Dzongkha' },
-      l027: { name: 'Ewe' },
-      l028: { name: 'Faroese' },
-      l029: { name: 'Fijian' },
-      l030: { name: 'Fulah' },
-      l031: { name: 'Galician' },
-      l032: { name: 'Ganda' },
-      l033: { name: 'Georgian' },
-      l034: { name: 'Greenlandic' },
-      l035: { name: 'Guarani' },
-      l036: { name: 'Haitian' },
-      l037: { name: 'Herero' },
-      l038: { name: 'Hiri Motu' },
-      l039: { name: 'Icelandic' },
-      l040: { name: 'Ido' },
-      l041: { name: 'Igbo' },
-      l042: { name: 'Inuktitut' },
-      l043: { name: 'Inupiaq' },
-      l044: { name: 'Irish' },
-      l045: { name: 'Javanese' },
-      l046: { name: 'Kalaallisut' },
-      l047: { name: 'Kannada' },
-      l048: { name: 'Kanuri' },
-      l049: { name: 'Kashmiri' },
-      l050: { name: 'Kazakh' },
-      l051: { name: 'Kikuyu' },
-      l052: { name: 'Kinyarwanda' },
-      l053: { name: 'Kirghiz' },
-      l054: { name: 'Komi' },
-      l055: { name: 'Kongo' },
-      l056: { name: 'Kuanyama' },
-      l057: { name: 'Kurdish' },
-      l058: { name: 'Lao' },
-      l059: { name: 'Latin' },
-      l060: { name: 'Latvian' },
-      l061: { name: 'Limburgan' },
-      l062: { name: 'Lingala' },
-      l063: { name: 'Lithuanian' },
-      l064: { name: 'Luba-Katanga' },
-      l065: { name: 'Luxembourgish' },
-      l066: { name: 'Macedonian' },
-      l067: { name: 'Malagasy' },
-      l068: { name: 'Malayalam' },
-      l069: { name: 'Maltese' },
-      l070: { name: 'Manx' },
-      l071: { name: 'Marathi' },
-      l072: { name: 'Marshallese' },
-      l073: { name: 'Mongolian' },
-      l074: { name: 'Nauru' },
-      l075: { name: 'Navajo' },
-      l076: { name: 'Ndonga' },
-      l077: { name: 'Nepali' },
-      l078: { name: 'North Ndebele' },
-      l079: { name: 'Northern Sami' },
-      l080: { name: 'Norwegian Bokmål' },
-      l081: { name: 'Norwegian Nynorsk' },
-      l082: { name: 'Occitan' },
-      l083: { name: 'Ojibwa' },
-      l084: { name: 'Oriya' },
-      l085: { name: 'Oromo' },
-      l086: { name: 'Ossetian' },
-      l087: { name: 'Pali' },
-      l088: { name: 'Pashto' },
-      l089: { name: 'Persian' },
-      l090: { name: 'Punjabi' },
-      l091: { name: 'Quechua' },
-      l092: { name: 'Romansh' },
-      l093: { name: 'Rundi' },
-      l094: { name: 'Samoan' },
-      l095: { name: 'Sango' },
-      l096: { name: 'Sanskrit' },
-      l097: { name: 'Sardinian' },
-      l098: { name: 'Scottish Gaelic' },
-      l099: { name: 'Serbian' },
-      l100: { name: 'Shona' },
-      l101: { name: 'Sichuan Yi' },
-      l102: { name: 'Sindhi' },
-      l103: { name: 'Sinhala' },
-      l104: { name: 'Slovak' },
-      l105: { name: 'Slovenian' },
-      l106: { name: 'Somali' },
-      l107: { name: 'South Ndebele' },
-      l108: { name: 'Southern Sotho' },
-      l109: { name: 'Sundanese' },
-      l110: { name: 'Swahili' },
-      l111: { name: 'Swati' },
-      l112: { name: 'Tagalog' },
-      l113: { name: 'Tahitian' },
-      l114: { name: 'Tajik' },
-      l115: { name: 'Tamil' },
-      l116: { name: 'Tatar' },
-      l117: { name: 'Telugu' },
-      l118: { name: 'Thai' },
-      l119: { name: 'Tibetan' },
-      l120: { name: 'Tigrinya' },
-      l121: { name: 'Tonga' },
-      l122: { name: 'Tsonga' },
-      l123: { name: 'Tswana' },
-      l124: { name: 'Turkmen' },
-      l125: { name: 'Twi' },
-      l126: { name: 'Uighur' },
-      l127: { name: 'Uzbek' },
-      l128: { name: 'Venda' },
-      l129: { name: 'Volapük' },
-      l130: { name: 'Walloon' },
-      l131: { name: 'Welsh' },
-      l132: { name: 'Western Frisian' },
-      l133: { name: 'Wolof' },
-      l134: { name: 'Xhosa' },
-      l135: { name: 'Yiddish' },
-      l136: { name: 'Yoruba' },
-      l137: { name: 'Zhuang' },
-      l138: { name: 'Zulu' }
     };
 
     const LANG_ORDER = [
       'ru', 'en', 'zh', 'es', 'hi', 'ar', 'fr', 'pt', 'bn', 'de', 'ja', 'tr', 'ko', 'it', 'vi', 'id',
       'ur', 'fa', 'pl', 'uk', 'th', 'nl', 'ms', 'tl', 'sv', 'cs', 'ro', 'el', 'hu', 'he', 'sw', 'ta',
       'te', 'bg', 'sr', 'hr', 'sk', 'da', 'fi', 'no', 'be', 'lt', 'lv', 'sl', 'et',
-      'af', 'sq', 'am', 'hy', 'az', 'eu', 'bs', 'ca', 'gl', 'ka', 'gu', 'ha', 'is', 'ga', 'jv', 'kn', 'kk', 'km', 'ky', 'lo', 'la', 'lb', 'mk', 'ml', 'mt', 'mi', 'mr', 'mn', 'ne', 'ps', 'pa', 'si', 'so', 'tg', 'tk', 'uz', 'cy', 'yo', 'zu', 'xh', 'ig', 'eo', 'ht', 'haw', 'mg', 'sm', 'ceb', 'sd', 'or', 'as', 'fy', 'gd', 'co', 'sn', 'st', 'yi', 'l001', 'l002', 'l003', 'l004', 'l005', 'l006', 'l007', 'l008', 'l009', 'l010', 'l011', 'l012', 'l013', 'l014', 'l015', 'l016', 'l017', 'l018', 'l019', 'l020', 'l021', 'l022', 'l023', 'l024', 'l025', 'l026', 'l027', 'l028', 'l029', 'l030', 'l031', 'l032', 'l033', 'l034', 'l035', 'l036', 'l037', 'l038', 'l039', 'l040', 'l041', 'l042', 'l043', 'l044', 'l045', 'l046', 'l047', 'l048', 'l049', 'l050', 'l051', 'l052', 'l053', 'l054', 'l055', 'l056', 'l057', 'l058', 'l059', 'l060', 'l061', 'l062', 'l063', 'l064', 'l065', 'l066', 'l067', 'l068', 'l069', 'l070', 'l071', 'l072', 'l073', 'l074', 'l075', 'l076', 'l077', 'l078', 'l079', 'l080', 'l081', 'l082', 'l083', 'l084', 'l085', 'l086', 'l087', 'l088', 'l089', 'l090', 'l091', 'l092', 'l093', 'l094', 'l095', 'l096', 'l097', 'l098', 'l099', 'l100', 'l101', 'l102', 'l103', 'l104', 'l105', 'l106', 'l107', 'l108', 'l109', 'l110', 'l111', 'l112', 'l113', 'l114', 'l115', 'l116', 'l117', 'l118', 'l119', 'l120', 'l121', 'l122', 'l123', 'l124', 'l125', 'l126', 'l127', 'l128', 'l129', 'l130', 'l131', 'l132', 'l133', 'l134', 'l135', 'l136', 'l137', 'l138'
+      'af', 'sq', 'am', 'hy', 'az', 'eu', 'bs', 'ca', 'gl', 'ka', 'gu', 'ha', 'is', 'ga', 'jv', 'kn', 'kk', 'km', 'ky', 'lo', 'la', 'lb', 'mk', 'ml', 'mt', 'mi', 'mr', 'mn', 'ne', 'ps', 'pa', 'si', 'so', 'tg', 'tk', 'uz', 'cy', 'yo', 'zu', 'xh', 'ig', 'eo', 'ht', 'haw', 'mg', 'sm', 'ceb', 'sd', 'or', 'as', 'fy', 'gd', 'co', 'sn', 'st', 'yi'
     ];
     const RTL_LANGS = ['ar', 'ur', 'fa', 'he', 'ps', 'sd', 'yi'];
 
@@ -2625,7 +2472,7 @@
     const RESOURCE_INITIAL_AMOUNT = 300;
     // Scale: worker 7.5 mm = ~32 px  ->  1 cm = 42.7 px
     const PX_PER_CM = 42.7;
-    const SPEED_PLAYER = 215, SPEED_WORKER = 186, SPEED_SOLDIER = 143;   // 6.8 : 6.5 : 5 cm/s ratio for the old-size map
+    const SPEED_PLAYER = 195, SPEED_WORKER = 186, SPEED_SOLDIER = 143;   // 6.8 : 6.5 : 5 cm/s ratio for the old-size map
     const GATHER_TIME = 3;   // seconds to collect a resource (player and workers)
     const HATCH_STAGES = { worker: { egg: 1, s1: 2.5, s23: 5, s4: 1.5 }, soldier: { egg: 1, s1: 5, s23: 10, s4: 3 } };
     const hatchTotal = type => { const h = HATCH_STAGES[type]; return h.egg + h.s1 + h.s23 + h.s4; };
@@ -2659,9 +2506,13 @@
 
     function buildQuests() {
       const q = []; let id = 1;
-      const add = (room, lv, reward) => q.push({ id: id++, room, targetLv: lv, descKey: null, reward, claimed: false });
-      [[2, 20], [3, 30], [4, 60], [5, 120], [6, 200], [7, 300], [8, 500], [9, 800], [10, 1000]]
-        .forEach(([lv, amt]) => add('queen', lv, { nut: amt }));
+      const add = (room, lv, reward) => q.push({ id: id++, room, targetLv: lv, descKey: room === 'mushroom' ? 'quest' + lv : null, reward, claimed: false });
+      const L = { l: 'leaf', m: 'mushroom', n: 'nut' }, R = (c, n) => ({ [L[c]]: n });
+      [[1,R('l',10)],[2,R('m',20)],[3,R('l',30)],[4,R('l',60)],[5,R('m',120)],[6,R('l',200)],[7,R('l',300)],[8,R('l',500)],[9,R('m',800)],[10,R('m',1000)]].forEach(([lv, r]) => add('mushroom', lv, r));
+      [[1,R('m',10)],[2,R('l',15)],[3,R('m',25)],[4,R('m',50)],[5,R('l',100)],[6,R('m',150)],[7,R('m',250)],[8,R('m',400)],[9,R('l',700)],[10,R('l',1000)]].forEach(([lv, r]) => add('leaf', lv, r));
+      [[1,R('n',20)],[2,R('l',50)],[3,R('l',75)],[4,R('m',100)],[5,R('n',200)],[6,R('n',500)],[7,R('m',750)],[8,R('l',900)],[9,R('l',1000)],[10,R('m',1000)]].forEach(([lv, r]) => add('nut', lv, r));
+      [[2,R('n',20)],[4,R('n',50)],[6,R('n',150)],[8,R('n',400)],[10,R('n',1000)]].forEach(([lv, r]) => add('queen', lv, r));
+      [[1,R('n',10)],[3,R('n',40)],[5,R('n',100)],[7,R('n',300)],[10,R('n',800)]].forEach(([lv, r]) => add('nursery', lv, r));
       return q;
     }
     function questDesc(q) {
@@ -2893,7 +2744,12 @@
     anthillRooms.forEach((r, i) => { r.seed = i * 1.7 + 0.5; });
 
     // Small crystal alcoves (dead-end caves)
-    const anthillNooks = [];
+    const anthillNooks = [
+      { x: 300,  y: 230, r: 70, hue: '#60a5fa' },
+      { x: 1500, y: 230, r: 70, hue: '#c084fc' },
+      { x: 170,  y: 780, r: 60, hue: '#4ade80' },
+      { x: 1630, y: 780, r: 60, hue: '#fbbf24' }
+    ];
     // Glowing lamp-fungi along the tunnels
     const anthillLamps = [[900, 440], [905, 560], [640, 860], [1160, 860], [900, 1290], [560, 455], [1260, 460]];
 
@@ -2925,7 +2781,12 @@
       ...curvedTunnel([[780, 780], [650, 860], [540, 950], [400, 1060]], 80, ['nut'], 8),
       ...curvedTunnel([[1020, 780], [1150, 860], [1270, 950], [1400, 1060]], 80, ['nursery'], 8),
       ...curvedTunnel([[500, 1130], [700, 1250], [900, 1290], [1100, 1250], [1300, 1130]], 70, ['nut', 'nursery'], 0),
+      ...curvedTunnel([[870, 250], [700, 230], [520, 250], [300, 230]], 62),
+      ...curvedTunnel([[930, 250], [1100, 230], [1280, 250], [1500, 230]], 62),
+      ...curvedTunnel([[300, 540], [220, 640], [170, 780]], 60, ['leaf'], 0),
+      ...curvedTunnel([[1500, 540], [1580, 640], [1630, 780]], 60, ['mushroom'], 0)
     ];
+    anthillNooks[2].req = 'leaf'; anthillNooks[3].req = 'mushroom';
 
     // The queen sometimes strolls around her chamber; she freezes and watches the player while he is inside
     const queenAI = { x: 900, y: 690, angle: Math.PI / 2, leg: 0, target: null, pause: 2, watching: false };
@@ -3305,24 +3166,8 @@
       const maxTop = Math.max(8, viewH - rect.height - 8);
       const newLeft = Math.max(8, Math.min(maxLeft, e.clientX - ctrlDragOffset.x));
       const newTop = Math.max(8, Math.min(maxTop, e.clientY - ctrlDragOffset.y));
-      const prevPos = state.settings.controlPos;
       state.settings.controlPos = { left: Math.round(newLeft), top: Math.round(newTop) };
       applyControlsTransform();
-      const myRect = controlsContainer.getBoundingClientRect();
-      const protectedEls = document.querySelectorAll('.hud-nav-btn, #btnRallyArmy, #btnContextAction, #btnHudSettings, #resourcePillBtn, #antsPillBtn');
-      let overlaps = false;
-      for (const el of protectedEls) {
-        if (el.offsetParent === null) continue;
-        const r = el.getBoundingClientRect();
-        if (!(myRect.right < r.left || myRect.left > r.right || myRect.bottom < r.top || myRect.top > r.bottom)) {
-          overlaps = true;
-          break;
-        }
-      }
-      if (overlaps) {
-        state.settings.controlPos = prevPos;
-        applyControlsTransform();
-      }
     });
 
     controlsContainer.addEventListener('pointerup', (e) => {
@@ -3448,16 +3293,6 @@
       if (!currentContext) return;
       if (currentContext.type === 'enter_anthill') enterAnthill();
       else if (currentContext.type === 'exit_anthill') exitAnthill();
-      else if (currentContext.type === 'queen_worker') {
-        const queuedWorkers = state.hatchQueue.filter(h => h.type === 'worker').length;
-        if (state.hatchQueue.length >= getMaxNurserySlots()) return showToast(t('nurseryFull'));
-        if (workers.length + queuedWorkers >= getMaxWorkers()) return showToast(t('workerLimit'));
-        if (state.resources.mushroom < 1) return showToast(t('need1Mush'));
-        state.resources.mushroom -= 1;
-        state.hatchQueue.push({ type: 'worker', laid: false, age: 0, total: hatchTotal('worker') });
-        sound.playClick();
-        updateHudValues();
-      }
       else if (currentContext.type === 'harvest' && currentContext.node) {
         if (player.harvestCooldown <= 0) {
           if (!player.gather) startGather(currentContext.node);
@@ -3494,9 +3329,6 @@
       if (state.screen !== 'game') return;
 
       const weatherMult = getWeatherSpeedMultiplier();
-      const _ct = state.environment.cycleTime;
-      const isNightNow = _ct >= DAY_DURATION + SUNSET_DURATION && _ct < DAY_DURATION + SUNSET_DURATION + NIGHT_DURATION;
-      const nightMult = isNightNow ? 1.05 : 1.0;
 
       // 1. 8-Minute Day/Night Cycle
       state.environment.cycleTime = (state.environment.cycleTime + dt) % FULL_CYCLE_SECONDS;
@@ -3574,7 +3406,7 @@
         while (diff < -Math.PI) diff += Math.PI * 2;
         player.angle += diff * Math.min(1, dt * 14);
 
-        const actualSpeed = player.baseSpeed * weatherMult * nightMult * (player.carry ? 0.9 : 1);   // carrying: -10%
+        const actualSpeed = player.baseSpeed * weatherMult * (player.carry ? 0.9 : 1);   // carrying: -10%
         const nextX = player.x + moveX * actualSpeed * dt;
         const nextY = player.y + moveY * actualSpeed * dt;
 
@@ -3669,8 +3501,6 @@
       } else {
         if (Math.hypot(player.x - anthillExit.x, player.y - anthillExit.y) <= anthillExit.radius + 28) {
           found = { type: 'exit_anthill' };
-        } else if (Math.hypot(player.x - queenAI.x, player.y - queenAI.y) <= 88) {
-          found = { type: 'queen_worker' };
         }
       }
 
@@ -3680,9 +3510,6 @@
         if (found.type === 'enter_anthill') {
           iconEl.textContent = '🕳️';
           titleEl.textContent = t('enterAnthill');
-        } else if (found.type === 'queen_worker') {
-          iconEl.textContent = '👑';
-          titleEl.textContent = 'Создать рабочего (1 🍄)';
         } else if (found.type === 'exit_anthill') {
           iconEl.textContent = '☀️';
           titleEl.textContent = t('exitAnthill');
@@ -3698,7 +3525,7 @@
     }
 
     function updateWorkers(dt, weatherMult) {
-      const workerSpeed = SPEED_WORKER * weatherMult * nightMult;
+      const workerSpeed = SPEED_WORKER * weatherMult;
 
       for (const w of workers) {
         if (w.ug) { stepUg(w, workerSpeed, dt); continue; }
@@ -3745,59 +3572,25 @@
             }
           }
         } else if (w.state === 'returning') {
-          if (!w.inAnthillDeliver) {
-            const dx = anthillEntrance.x - w.x;
-            const dy = anthillEntrance.y - w.y;
-            const dist = Math.hypot(dx, dy);
-            w.angle = Math.atan2(dy, dx);
-            if (dist > 26) {
-              w.legPhase += dt * workerSpeed * 0.9 / 5.5;
-              w.x += (dx / dist) * workerSpeed * 0.9 * dt;
-              w.y += (dy / dist) * workerSpeed * 0.9 * dt;
-            } else {
-              const targetRoom = w.carrying ? anthillRooms.find(r => r.id === w.carrying.type) : null;
-              if (targetRoom && builtRoom(targetRoom.id)) {
-                w.inAnthillDeliver = true;
-                w.ahx = anthillExit.x;
-                w.ahy = anthillExit.y + 45;
-              } else {
-                if (w.carrying) {
-                  const deposited = addResourceCapped(w.carrying.type, w.carrying.amount);
-                  if (deposited > 0 && state.location === 'surface') {
-                    const iconMap = { leaf: '🍃', mushroom: '🍄', nut: '🌰' };
-                    addFloatingText(anthillEntrance.x, anthillEntrance.y - 30, `+${deposited} ${iconMap[w.carrying.type]}`, '#fde68a');
-                  }
-                  w.carrying = null;
-                  updateHudValues();
-                }
-                w.state = w.assignedType ? 'seeking' : 'idle';
-              }
-            }
+          const dx = anthillEntrance.x - w.x;
+          const dy = anthillEntrance.y - w.y;
+          const dist = Math.hypot(dx, dy);
+          w.angle = Math.atan2(dy, dx);
+          if (dist > 26) w.legPhase += dt * workerSpeed * 0.9 / 5.5;
+          if (dist > 26) {                         // carrying an item: -10% speed (stacks with weather)
+            w.x += (dx / dist) * workerSpeed * 0.9 * dt;
+            w.y += (dy / dist) * workerSpeed * 0.9 * dt;
           } else {
-            const targetRoom = anthillRooms.find(r => r.id === (w.carrying && w.carrying.type)) || anthillRooms[1];
-            const dx = targetRoom.x - w.ahx;
-            const dy = targetRoom.y - w.ahy;
-            const dist = Math.hypot(dx, dy);
-            w.angle = Math.atan2(dy, dx);
-            if (dist > 24) {
-              w.legPhase += dt * workerSpeed * 0.9 / 5.5;
-              w.ahx += (dx / dist) * workerSpeed * 0.9 * dt;
-              w.ahy += (dy / dist) * workerSpeed * 0.9 * dt;
-            } else {
-              if (w.carrying) {
-                const deposited = addResourceCapped(w.carrying.type, w.carrying.amount);
-                if (deposited > 0 && state.location === 'anthill') {
-                  const iconMap = { leaf: '🍃', mushroom: '🍄', nut: '🌰' };
-                  addFloatingText(targetRoom.x, targetRoom.y - 28, `+${deposited} ${iconMap[w.carrying.type]}`, '#fde68a');
-                }
-                w.carrying = null;
-                updateHudValues();
+            if (w.carrying) {
+              const deposited = addResourceCapped(w.carrying.type, w.carrying.amount);
+              if (deposited > 0 && state.location === 'surface') {
+                const iconMap = { leaf: '🍃', mushroom: '🍄', nut: '🌰' };
+                addFloatingText(anthillEntrance.x, anthillEntrance.y - 30, `+${deposited} ${iconMap[w.carrying.type]}`, '#fde68a');
               }
-              w.inAnthillDeliver = false;
-              w.x = anthillEntrance.x + (Math.random() - 0.5) * 24;
-              w.y = anthillEntrance.y + 28;
-              w.state = w.assignedType ? 'seeking' : 'idle';
+              w.carrying = null;
+              updateHudValues();
             }
+            w.state = w.assignedType ? 'seeking' : 'idle';
           }
         }
       }
@@ -3865,10 +3658,8 @@
       if (c.kind === 'player') {
         const lost = Math.ceil(state.resources.mushroom * 0.1);   // death costs 10% of mushrooms (nothing if none)
         state.resources.mushroom = Math.max(0, state.resources.mushroom - lost);
-        state.location = 'anthill';
-        player.x = queenAI.x;
-        player.y = queenAI.y + 52;
-        sound.updateMusicLoop();
+        player.x = anthillEntrance.x;
+        player.y = anthillEntrance.y + 92;
         player.moveTarget = null;
         state.armyAttackOrder = false;
         showToast(t('playerDied') + (lost > 0 ? ` −${lost} 🍄` : ''));
@@ -3954,7 +3745,7 @@
       }
 
       const sStats = getSoldierStats();
-      const soldierSpeed = SPEED_SOLDIER * weatherMult * nightMult;
+      const soldierSpeed = SPEED_SOLDIER * weatherMult;
       const calledCount = soldiers.filter(s => s.called).length;
 
       // Show Attack button ONLY when player is on surface with rallied soldiers close to the beetle!
@@ -4263,7 +4054,7 @@
       c.lineCap = 'round'; c.lineJoin = 'round';
       const ang = [0.55, 1.15, 1.9, 2.55], axs = [13, 6, -2, -10];
       for (let i = 0; i < 4; i++) for (const sd of [-1, 1]) {
-        const ph = legPhase + i * 0.65 + (sd > 0 ? Math.PI : 0), a = ang[i] + Math.sin(ph) * 0.24;
+        const ph = legPhase + ((i + (sd > 0 ? 1 : 0)) % 2) * Math.PI, a = ang[i] + Math.sin(ph) * 0.13;
         const x0 = axs[i], y0 = sd * 8;
         const k1x = x0 + Math.cos(a) * 26, k1y = y0 + sd * Math.sin(a) * 26;
         const a2 = a + (i < 2 ? -0.7 : 0.7), k2x = k1x + Math.cos(a2) * 30, k2y = k1y + sd * Math.sin(a2) * 30;
@@ -4477,7 +4268,7 @@
       for (const node of resourceNodes) drawResourceNode(ctx, node);
 
       for (const w of workers) {
-        if (w.ug || w.inAnthillDeliver) continue;
+        if (w.ug) continue;
         drawTopDownAnt(ctx, w.x, w.y, w.angle, w.legPhase, {
           scale: 0.72,
           bodyColor: '#854d0e',
@@ -4501,7 +4292,7 @@
 
       if (raiderBeetle) {
         const sp = raiderBeetle;
-        drawSpider(ctx, sp.x, sp.y, sp.angle, sp.legPhase * 1.35, 1.35);
+        drawSpider(ctx, sp.x, sp.y, sp.angle, sp.legPhase, 0.45);
         ctx.fillStyle = '#000'; ctx.fillRect(sp.x - 27, sp.y - 46, 54, 9);
         ctx.fillStyle = '#ef4444'; ctx.fillRect(sp.x - 25, sp.y - 44, 50 * Math.max(0, sp.hp / sp.maxHp), 5);
         if (sp.mode === 'aggro' || sp.mode === 'chase') drawAlertMark(ctx, sp.x, sp.y - 66);   // red "!" = aggroed
@@ -4784,10 +4575,7 @@
       }
       ctx.globalCompositeOperation = 'source-over';
 
-      for (const a of workers) {
-        if (a.ug) drawTopDownAnt(ctx, a.ugx, a.ugy, a.angle, a.legPhase, { scale: 0.72 });
-        else if (a.inAnthillDeliver) drawTopDownAnt(ctx, a.ahx, a.ahy, a.angle, a.legPhase, { scale: 0.72, carryingType: a.carrying ? a.carrying.type : null });
-      }
+      for (const a of workers) if (a.ug) drawTopDownAnt(ctx, a.ugx, a.ugy, a.angle, a.legPhase, { scale: 0.72 });
       for (const a of soldiers) if (a.ug) drawTopDownAnt(ctx, a.ugx, a.ugy, a.angle, a.legPhase, { scale: 0.81, isSoldier: true });
       drawTopDownAnt(ctx, player.x, player.y, player.angle, player.legPhase, { scale: 0.72, carryingType: player.carry ? player.carry.type : null });
     }
@@ -4904,22 +4692,6 @@
     }
 
     // Square local minimap (shows a square region slightly larger than player's camera view)
-    function drawResourceIconAt(c, x, y, type, sc = 0.25) {
-      c.save(); c.translate(x, y); c.scale(sc, sc);
-      if (type === 'leaf') {
-        c.fillStyle = '#16a34a'; c.beginPath(); c.ellipse(0, 0, 22, 13, -0.3, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = '#bbf7d0'; c.lineWidth = 2; c.beginPath(); c.moveTo(-16, 4); c.lineTo(18, -5); c.stroke();
-      } else if (type === 'mushroom') {
-        c.fillStyle = '#f5f0e6'; c.fillRect(-5, 0, 10, 14);
-        c.fillStyle = '#e11d48'; c.beginPath(); c.ellipse(0, 0, 16, 12, 0, Math.PI, 0); c.fill();
-        c.fillStyle = '#fff1f2'; c.beginPath(); c.arc(-5, -5, 2.5, 0, Math.PI * 2); c.arc(5, -3, 2, 0, Math.PI * 2); c.fill();
-      } else {
-        c.fillStyle = '#a16207'; c.beginPath(); c.ellipse(0, 1, 14, 16, 0, 0, Math.PI * 2); c.fill();
-        c.fillStyle = '#fbbf24'; c.beginPath(); c.ellipse(-3, -3, 6, 8, -0.2, 0, Math.PI * 2); c.fill();
-      }
-      c.restore();
-    }
-
     function drawLocalMinimap() {
       const mw = minimapCanvas.width;
       const mh = minimapCanvas.height;
@@ -4951,9 +4723,12 @@
         minimapCtx.arc((anthillEntrance.x - x0) * s, (anthillEntrance.y - y0) * s, 5.5, 0, Math.PI * 2);
         minimapCtx.fill();
 
-        // Resource nodes (world model icons)
+        // Resource nodes
         for (const n of resourceNodes) {
-          drawResourceIconAt(minimapCtx, (n.x - x0) * s, (n.y - y0) * s, n.type, 0.22);
+          minimapCtx.fillStyle = n.type === 'leaf' ? '#4ade80' : n.type === 'mushroom' ? '#fb7185' : '#fbbf24';
+          minimapCtx.beginPath();
+          minimapCtx.arc((n.x - x0) * s, (n.y - y0) * s, 4, 0, Math.PI * 2);
+          minimapCtx.fill();
         }
 
         // Workers = small black dots, soldiers = small circles, spider = HUGE grey dot
@@ -5021,7 +4796,8 @@
         c.fillStyle = '#243b19'; c.fillRect(LAND_MIN * sx, LAND_MIN * sy, (LAND_MAX - LAND_MIN) * sx, (LAND_MAX - LAND_MIN) * sy);
         c.fillStyle = '#a16207'; c.beginPath(); c.arc(anthillEntrance.x * sx, anthillEntrance.y * sy, 10, 0, Math.PI * 2); c.fill();
         for (const n of resourceNodes) {
-          drawResourceIconAt(c, n.x * sx, n.y * sy, n.type, 0.42);
+          c.fillStyle = n.type === 'leaf' ? '#4ade80' : n.type === 'mushroom' ? '#fb7185' : '#fbbf24';
+          c.beginPath(); c.arc(n.x * sx, n.y * sy, 8, 0, Math.PI * 2); c.fill();
         }
         c.fillStyle = '#000'; c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 1;
         for (const w of workers) { c.beginPath(); c.arc(w.x * sx, w.y * sy, 3, 0, 6.2832); c.fill(); c.stroke(); }
@@ -5132,7 +4908,6 @@
       document.getElementById('resNutValue').textContent = `${nut}/${getMaxStorage('nut')}`;
 
       const totalAnts = workers.length + soldiers.length + 2;
-      document.getElementById('hudPlayerName').textContent = profileName;
       document.getElementById('hudAntCount').textContent = totalAnts;
       document.getElementById('drawerWorkerVal').textContent = `${workers.length}/${getMaxWorkers()}`;
       document.getElementById('drawerSoldierVal').textContent = `${soldiers.length}/${MAX_SOLDIERS_CAP}`;
@@ -5219,29 +4994,6 @@
     document.getElementById('btnPlay').addEventListener('click', () => {
       sound.init();
       sound.playClick();
-      document.getElementById('menuPlayActions').classList.add('hidden');
-      document.getElementById('registerPanel').classList.remove('hidden');
-      const regInp = document.getElementById('regAccountInput');
-      regInp.value = profileName && profileName !== 'Player' ? profileName : (lsGet(PROFILE_KEY) || '');
-      regInp.focus();
-    });
-
-    document.getElementById('btnRegBack').addEventListener('click', () => {
-      sound.playClick();
-      document.getElementById('registerPanel').classList.add('hidden');
-      document.getElementById('menuPlayActions').classList.remove('hidden');
-    });
-
-    document.getElementById('btnRegConfirm').addEventListener('click', () => {
-      sound.init();
-      sound.playClick();
-      const raw = (document.getElementById('regAccountInput').value || '').trim().slice(0, 20);
-      if (!raw) return showToast('Введите имя аккаунта!');
-      profileName = raw;
-      lsSet(PROFILE_KEY, profileName);
-      document.getElementById('hudPlayerName').textContent = profileName;
-      const loaded = loadProfile(profileName);
-      if (!loaded) saveGame();
       state.screen = 'game';
       document.getElementById('mainMenu').classList.add('hidden');
       document.getElementById('gameHud').classList.remove('hidden');
@@ -5251,6 +5003,7 @@
     });
 
     document.getElementById('btnMenuFullscreen').addEventListener('click', toggleFullscreen);
+    document.getElementById('btnMenuSettings').addEventListener('click', () => openModal('settings'));
     document.getElementById('btnHudSettings').addEventListener('click', () => openModal('settings'));
 
     document.getElementById('btnZoomIn').addEventListener('click', () => {
@@ -5274,12 +5027,7 @@
 
     let _modalCloseTimer = null;
     let bestiaryView = 'root';
-    let selectedColonyRoom = null;
-    let settingsTab = 'controls';
-    let langSearchQuery = '';
-
     modalBody.addEventListener('click', (e) => {
-      e.stopPropagation();
       const o = e.target.closest('[data-open]');
       if (o) { if (o.dataset.open === 'bestiary') bestiaryView = 'root'; openModal(o.dataset.open); return; }
       const v = e.target.closest('[data-bv]');
@@ -5290,11 +5038,12 @@
       if (!state.activeModal) return;
       sound.playClick();
       state.activeModal = null;
-      modalBackdrop.classList.add('closing');
+      modalBackdrop.classList.add('closing');                 // smooth slide back into the button's side
       clearTimeout(_modalCloseTimer);
       _modalCloseTimer = setTimeout(() => { modalBackdrop.classList.add('hidden'); modalBackdrop.classList.remove('closing'); }, 260);
     }
 
+    // Tap anywhere outside the panel closes it (tapping the menu button again lands here too)
     modalBackdrop.addEventListener('click', (e) => {
       if (!document.getElementById('modalPanel').contains(e.target)) closeModal();
     });
@@ -5310,191 +5059,163 @@
     }
 
     function openModal(type) {
-      if (state.activeModal === type) return closeModal();
+      if (state.activeModal === type) return closeModal();     // pressing the same button again closes the menu
       sound.playClick();
-      if (type === 'colony') selectedColonyRoom = null;
-      if (type === 'settings') {
-        if (profileName !== 'Admin' && settingsTab === 'admin') settingsTab = 'controls';
-      }
       clearTimeout(_modalCloseTimer);
       modalBackdrop.classList.remove('closing');
-      modalBackdrop.dataset.side = type === 'settings' ? 'top' : (MODAL_LEFT.includes(type) ? 'left' : 'right');
+      modalBackdrop.dataset.side = type === 'settings' ? 'top' : (MODAL_LEFT.includes(type) ? 'left' : 'right');   // menu slides out from its button's side
       state.activeModal = type;
       modalBackdrop.classList.remove('hidden');
       renderModalContent();
-    }
-
-    function drawRoomPreviewCanvas(roomId) {
-      const cv = document.getElementById('roomLocationPreview');
-      if (!cv) return;
-      const c = cv.getContext('2d');
-      const sx = cv.width / ANTHILL_W, sy = cv.height / ANTHILL_H;
-      c.fillStyle = '#1d1109'; c.fillRect(0, 0, cv.width, cv.height);
-      c.strokeStyle = '#6e4728'; c.lineCap = 'round';
-      for (const tn of anthillTunnels) {
-        if (!segBuilt(tn)) continue;
-        c.lineWidth = Math.max(3, tn.width * sx);
-        c.beginPath(); c.moveTo(tn.x1 * sx, tn.y1 * sy); c.lineTo(tn.x2 * sx, tn.y2 * sy); c.stroke();
-      }
-      for (const r of anthillRooms) {
-        if (!builtRoom(r.id) && r.id !== roomId) continue;
-        c.fillStyle = r.id === roomId ? '#d97706' : '#7a5230';
-        c.beginPath(); c.ellipse(r.x * sx, r.y * sy, Math.max(8, r.rx * sx), Math.max(6, r.ry * sy), 0, 0, Math.PI * 2); c.fill();
-        if (r.id === roomId) {
-          c.strokeStyle = '#fde047'; c.lineWidth = 3; c.stroke();
-        }
-      }
     }
 
     function renderModalContent() {
       const type = state.activeModal;
       if (!type) return;
       modalBody.dir = RTL_LANGS.includes(state.settings.lang) ? 'rtl' : 'ltr';
-      const mapMode = type === 'map', mp = document.getElementById('modalPanel');
-      document.getElementById('modalHeader').classList.toggle('hidden', mapMode);
-      mp.style.maxWidth = mapMode ? 'none' : ''; mp.style.width = mapMode ? 'auto' : ''; mp.style.maxHeight = mapMode ? 'none' : '';
-      modalBody.style.padding = mapMode ? '0' : ''; modalBody.style.overflow = mapMode ? 'hidden' : '';
+      { const mapMode = type === 'map', mp = document.getElementById('modalPanel');
+        document.getElementById('modalHeader').classList.toggle('hidden', mapMode);
+        mp.style.maxWidth = mapMode ? 'none' : ''; mp.style.width = mapMode ? 'auto' : ''; mp.style.maxHeight = mapMode ? 'none' : '';
+        modalBody.style.padding = mapMode ? '0' : ''; modalBody.style.overflow = mapMode ? 'hidden' : ''; }
 
-      // 1. COLONY (Room buttons -> Room detail screen with location map & upgrade button)
+      // 1. COLONY & KINGDOM
       if (type === 'colony') {
         modalIcon.textContent = '👑';
         modalTitle.textContent = t('colony');
 
-        const roomSpecs = {
-          queen: {
-            icon: '👑',
-            title: t('roomQueen'),
-            lvl: state.rooms.queen,
-            costText: state.rooms.queen < 10 ? `${QUEEN_UPGRADE_COST[state.rooms.queen + 1] || 0} 🌰` : '',
-            benefit: state.rooms.queen < 10
-              ? `Ур. ${state.rooms.queen + 1}: усиливает Солдат (HP ${ARMY_LEVELS[Math.min(9, state.rooms.queen)].hp}, урон ${ARMY_LEVELS[Math.min(9, state.rooms.queen)].dmg}) и открывает армию с 2 ур.`
-              : 'Максимальный уровень Комнаты Королевы',
-            canAfford: () => state.rooms.queen < 10 && state.resources.nut >= (QUEEN_UPGRADE_COST[state.rooms.queen + 1] || 0),
-            onPay: () => { state.resources.nut -= (QUEEN_UPGRADE_COST[state.rooms.queen + 1] || 0); state.rooms.queen++; refreshSoldierStats(); }
-          },
-          nut: {
-            icon: '🌰',
-            title: t('roomNut'),
-            lvl: state.rooms.nut,
-            costText: state.rooms.nut < 10 ? `${NUT_STORAGE_LEVELS[state.rooms.nut + 1].m} 🍄 + ${NUT_STORAGE_LEVELS[state.rooms.nut + 1].l} 🍃` : '',
-            benefit: state.rooms.nut < 10
-              ? `Вместимость орехов станет ${STORAGE_CAP[state.rooms.nut + 1]} 🌰`
-              : `Максимальная вместимость орехов: ${STORAGE_CAP[10]} 🌰`,
-            canAfford: () => { const s = NUT_STORAGE_LEVELS[state.rooms.nut + 1]; return s && state.resources.mushroom >= s.m && state.resources.leaf >= s.l; },
-            onPay: () => { const s = NUT_STORAGE_LEVELS[state.rooms.nut + 1]; state.resources.mushroom -= s.m; state.resources.leaf -= s.l; state.rooms.nut++; growNodes('nut'); }
-          },
-          leaf: {
-            icon: '🍃',
-            title: t('roomLeaf'),
-            lvl: state.rooms.leaf,
-            costText: state.rooms.leaf < 10 ? `${LEAF_COST_M[state.rooms.leaf + 1] || 0} 🍄` : '',
-            benefit: state.rooms.leaf < 10
-              ? `Вместимость листьев станет ${STORAGE_CAP[state.rooms.leaf + 1]} 🍃`
-              : `Максимальная вместимость листьев: ${STORAGE_CAP[10]} 🍃`,
-            canAfford: () => state.rooms.leaf < 10 && state.resources.mushroom >= (LEAF_COST_M[state.rooms.leaf + 1] || 0),
-            onPay: () => { state.resources.mushroom -= (LEAF_COST_M[state.rooms.leaf + 1] || 0); state.rooms.leaf++; growNodes('leaf'); }
-          },
-          mushroom: {
-            icon: '🍄',
-            title: t('roomMushroom'),
-            lvl: state.rooms.mushroom,
-            costText: state.rooms.mushroom < 10 ? `${MUSH_COST_L[state.rooms.mushroom + 1] || 0} 🍃` : '',
-            benefit: state.rooms.mushroom < 10
-              ? `Вместимость грибов станет ${STORAGE_CAP[state.rooms.mushroom + 1]} 🍄, лимит рабочих: ${MUSH_WORKERS[state.rooms.mushroom + 1]}`
-              : `Макс. грибов: ${STORAGE_CAP[10]} 🍄, лимит рабочих: ${MUSH_WORKERS[10]}`,
-            canAfford: () => state.rooms.mushroom < 10 && state.resources.leaf >= (MUSH_COST_L[state.rooms.mushroom + 1] || 0),
-            onPay: () => { state.resources.leaf -= (MUSH_COST_L[state.rooms.mushroom + 1] || 0); state.rooms.mushroom++; growNodes('mushroom'); }
-          },
-          nursery: {
-            icon: '🥚',
-            title: t('roomNursery'),
-            lvl: state.rooms.nursery,
-            costText: state.rooms.nursery < 10 ? `${NURSERY_COST_N[state.rooms.nursery + 1] || 0} 🌰` : '',
-            benefit: state.rooms.nursery < 10
-              ? `Слотов инкубации станет ${1 + state.rooms.nursery + 1}`
-              : `Максимум слотов инкубации: ${1 + 10}`,
-            canAfford: () => state.rooms.nursery < 10 && state.resources.nut >= (NURSERY_COST_N[state.rooms.nursery + 1] || 0),
-            onPay: () => { state.resources.nut -= (NURSERY_COST_N[state.rooms.nursery + 1] || 0); state.rooms.nursery++; }
-          }
-        };
+        const qLvl = state.rooms.queen;
+        const queenCost = QUEEN_UPGRADE_COST[qLvl + 1] || 0;
 
-        if (!selectedColonyRoom) {
-          modalBody.innerHTML = Object.entries(roomSpecs).map(([id, sp]) => `
-            <button data-colroom="${id}" class="colony-room-btn pa-panel w-full p-3.5 flex items-center justify-between gap-2 text-left">
-              <div class="flex items-center gap-2.5">
-                <span class="text-xl">${sp.icon}</span>
-                <div>
-                  <div class="font-extrabold text-amber-200">${sp.title}</div>
-                  <div class="text-[11px] text-amber-100/75">${t('lvl')} ${sp.lvl}/10</div>
-                </div>
-              </div>
-              <span class="text-xs font-extrabold text-amber-300">▶</span>
-            </button>
-          `).join('');
+        // Nut room (0 -> 1..10 exact table)
+        const nutLv = state.rooms.nut;
+        const nextNutSpec = NUT_STORAGE_LEVELS[nutLv + 1];
 
-          document.querySelectorAll('.colony-room-btn').forEach(btn => {
-            btn.onclick = () => {
-              sound.playClick();
-              selectedColonyRoom = btn.dataset.colroom;
-              renderModalContent();
-            };
-          });
-        } else {
-          const sp = roomSpecs[selectedColonyRoom];
-          modalBody.innerHTML = `
-            <button id="btnBackColonyRooms" class="pa-btn px-3 py-1.5 text-xs font-extrabold">← Назад к комнатам</button>
-            <div class="pa-panel p-3 space-y-3">
-              <div class="flex items-center justify-between">
-                <div class="font-extrabold text-amber-300 text-sm">${sp.icon} ${sp.title} (${t('lvl')} ${sp.lvl}/10)</div>
-              </div>
-              <canvas id="roomLocationPreview" width="360" height="190" class="w-full rounded-lg border-2 border-amber-950 block"></canvas>
-              <div class="text-xs text-amber-100/90 bg-black/30 p-2.5 rounded-lg">
-                <div class="font-bold text-emerald-300 mb-0.5">Что даёт:</div>
-                <div>${sp.benefit}</div>
-              </div>
-              ${sp.lvl < 10 ? `
-                <div class="flex items-center justify-between gap-2 pt-1">
-                  <div class="text-xs font-bold text-amber-200">Нужно: <span class="text-amber-300">${sp.costText}</span></div>
-                  <button id="btnColonyRoomAction" class="pa-btn-amber px-4 py-2 text-xs font-extrabold">
-                    ${sp.lvl === 0 ? t('build') : t('upgrade')}
-                  </button>
-                </div>
-              ` : `<div class="text-xs font-extrabold text-emerald-400 text-center">${t('maxLvl')}</div>`}
+        // Leaf room (0 -> 1..10: Lv.1 costs 15 mushrooms, Lv.N costs 15*N mushrooms)
+        const leafLv = state.rooms.leaf;
+        const leafCostM = LEAF_COST_M[leafLv + 1] || 0;
+
+        // Mushroom room (0 -> 1..10: Lv.1 costs 0 leaves, Lv.N costs 15*N leaves)
+        const mushLv = state.rooms.mushroom;
+        const mushCostL = MUSH_COST_L[mushLv + 1] || 0;
+
+        // Nursery (0 -> 1..10: Lv.1 costs 18 nuts, Lv.N costs 18*N nuts)
+        const nursLv = state.rooms.nursery;
+        const nurseryCostN = NURSERY_COST_N[nursLv + 1] || 0;
+
+        modalBody.innerHTML = `
+          <!-- 1. Queen's Chamber -->
+          <div class="pa-panel p-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-yellow-300">👑 ${t('roomQueen')} (${t('lvl')} ${qLvl}/10)</div>
+              <div class="text-xs text-amber-100/80">${qLvl === 1 ? t('queenDescLv1') : t('queenDescSoldiers')}</div>
             </div>
-          `;
-          drawRoomPreviewCanvas(selectedColonyRoom);
-          document.getElementById('btnBackColonyRooms').onclick = () => {
-            sound.playClick();
-            selectedColonyRoom = null;
+            ${qLvl < 10
+              ? `<button id="upgQueen" class="pa-btn-amber px-3 py-2 font-bold text-xs whitespace-nowrap">${t('upgrade')} (${queenCost} 🌰)</button>`
+              : `<span class="text-xs font-extrabold text-emerald-400">${t('maxLvl')}</span>`
+            }
+          </div>
+
+          <!-- 2. Nut Storage (starts at Lv.0) -->
+          <div class="pa-panel p-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-amber-300">🌰 ${t('roomNut')} (${t('lvl')} ${nutLv}/10)</div>
+              <div class="text-xs text-amber-100/80">${nutLv === 0 ? t('lockedRoom') : t('nutRoomDesc', { cap: getMaxStorage('nut') })}</div>
+            </div>
+            ${nutLv < 10
+              ? `<button id="upgNut" class="pa-btn-amber px-3 py-2 font-bold text-xs whitespace-nowrap">${nutLv === 0 ? t('build') : t('upgrade')} (${nextNutSpec.m}🍄 + ${nextNutSpec.l}🍃)</button>`
+              : `<span class="text-xs font-extrabold text-emerald-400">${t('maxLvl')}</span>`
+            }
+          </div>
+
+          <!-- 3. Leaf Storage (starts at Lv.0) -->
+          <div class="pa-panel p-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-emerald-300">🍃 ${t('roomLeaf')} (${t('lvl')} ${leafLv}/10)</div>
+              <div class="text-xs text-amber-100/80">${leafLv === 0 ? t('lockedRoom') : t('leafRoomDesc', { cap: getMaxStorage('leaf') })}</div>
+            </div>
+            ${leafLv < 10
+              ? `<button id="upgLeaf" class="pa-btn-amber px-3 py-2 font-bold text-xs whitespace-nowrap">${leafLv === 0 ? t('build') : t('upgrade')} (${leafCostM} 🍄)</button>`
+              : `<span class="text-xs font-extrabold text-emerald-400">${t('maxLvl')}</span>`
+            }
+          </div>
+
+          <!-- 4. Mushroom Storage (starts at Lv.0; Lv.1 costs 0 leaves!) -->
+          <div class="pa-panel p-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-rose-300">🍄 ${t('roomMushroom')} (${t('lvl')} ${mushLv}/10)</div>
+              <div class="text-xs text-amber-100/80">${mushLv === 0 ? t('lockedRoom') : t('mushroomRoomDesc', { cap: getMaxStorage('mushroom'), wcap: getMaxWorkers() })}</div>
+            </div>
+            ${mushLv < 10
+              ? `<button id="upgMush" class="pa-btn-amber px-3 py-2 font-bold text-xs whitespace-nowrap">${mushLv === 0 ? t('build') : t('upgrade')} (${mushCostL} 🍃)</button>`
+              : `<span class="text-xs font-extrabold text-emerald-400">${t('maxLvl')}</span>`
+            }
+          </div>
+
+          <!-- 5. Nursery (starts at Lv.0; +1 slot per level on top of 1 Queen slot) -->
+          <div class="pa-panel p-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-sky-300">🥚 ${t('roomNursery')} (${t('lvl')} ${nursLv}/10)</div>
+              <div class="text-xs text-amber-100/80">${nursLv === 0 ? t('lockedRoom') : t('nurseryDesc', { slots: nursLv })}</div>
+            </div>
+            ${nursLv < 10
+              ? `<button id="upgNursery" class="pa-btn-amber px-3 py-2 font-bold text-xs whitespace-nowrap">${nursLv === 0 ? t('build') : t('upgrade')} (${nurseryCostN} 🌰)</button>`
+              : `<span class="text-xs font-extrabold text-emerald-400">${t('maxLvl')}</span>`
+            }
+          </div>
+        `;
+
+        const bindUpg = (id, canAfford, onPay) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.onclick = () => {
+            if (!canAfford()) return showToast(t('noRes'));
+            onPay();
+            sound.playUpgrade();
+            updateHudValues();
             renderModalContent();
           };
-          const actBtn = document.getElementById('btnColonyRoomAction');
-          if (actBtn) {
-            actBtn.onclick = () => {
-              if (!sp.canAfford()) return showToast(t('noRes'));
-              sp.onPay();
-              sound.playUpgrade();
-              updateHudValues();
-              renderModalContent();
-            };
-          }
-        }
+        };
+
+        bindUpg('upgQueen', () => state.resources.nut >= queenCost, () => {
+          state.resources.nut -= queenCost;
+          state.rooms.queen++;
+          refreshSoldierStats();
+        });
+        bindUpg('upgNut', () => nextNutSpec && state.resources.mushroom >= nextNutSpec.m && state.resources.leaf >= nextNutSpec.l, () => {
+          state.resources.mushroom -= nextNutSpec.m;
+          state.resources.leaf -= nextNutSpec.l;
+          state.rooms.nut++; growNodes('nut');
+        });
+        bindUpg('upgLeaf', () => state.resources.mushroom >= leafCostM, () => {
+          state.resources.mushroom -= leafCostM;
+          state.rooms.leaf++; growNodes('leaf');
+        });
+        bindUpg('upgMush', () => state.resources.leaf >= mushCostL, () => {
+          state.resources.leaf -= mushCostL;
+          state.rooms.mushroom++; growNodes('mushroom');
+        });
+        bindUpg('upgNursery', () => state.resources.nut >= nurseryCostN, () => {
+          state.resources.nut -= nurseryCostN;
+          state.rooms.nursery++;
+        });
       }
 
-      // 2. WORKERS (No "+1 (1🍄)" button — workers are created near the Queen)
+      // 2. WORKERS (No "(15s)", no "0/41", no nursery queue, direct number input instead of +/-)
       else if (type === 'workers') {
         modalIcon.textContent = '🐜';
         modalTitle.textContent = t('workersTitle');
+
+        const queuedWorkers = state.hatchQueue.filter(h => h.type === 'worker').length;
+        const slotsMax = getMaxNurserySlots();
         const unassignedCount = workers.length - (state.assignments.leaf + state.assignments.mushroom + state.assignments.nut);
 
         modalBody.innerHTML = `
+
           <div class="pa-panel p-3 space-y-2">
+            <div class="font-bold text-amber-200">${t('assignTitle')}</div>
             <div class="flex items-center justify-between gap-2">
-              <div class="font-bold text-amber-200">${t('assignTitle')}</div>
               <div class="text-xs text-amber-100/80">${t('unassigned')}: <b id="freeAntsCountVal">${unassignedCount}</b></div>
-            </div>
-            <div class="text-[11px] text-emerald-300/90 bg-black/25 px-2.5 py-1.5 rounded-lg">
-              👑 Подойдите к Королеве в муравейнике, чтобы создать нового Рабочего (1 🍄).
+              <button id="btnQueueWorker" class="pa-btn-green px-3 py-2 rounded-lg font-extrabold text-xs">+1 (1 🍄)</button>
             </div>
             ${['leaf', 'mushroom', 'nut'].map(rType => {
               const icon = rType === 'leaf' ? '🍃' : rType === 'mushroom' ? '🍄' : '🌰';
@@ -5512,6 +5233,17 @@
             }).join('')}
           </div>
         `;
+
+        document.getElementById('btnQueueWorker').onclick = () => {
+          if (state.hatchQueue.length >= slotsMax) return showToast(t('nurseryFull'));
+          if (workers.length + queuedWorkers >= getMaxWorkers()) return showToast(t('workerLimit'));
+          if (state.resources.mushroom < 1) return showToast(t('need1Mush'));
+          state.resources.mushroom -= 1;
+          state.hatchQueue.push({ type: 'worker', laid: false, age: 0, total: hatchTotal('worker') });
+          sound.playClick();
+          updateHudValues();
+          renderModalContent();
+        };
 
         document.querySelectorAll('.assign-num-input').forEach(inp => {
           const applyInput = () => {
@@ -5544,7 +5276,7 @@
         });
       }
 
-      // 3. ARMY
+      // 3. ARMY (No "(HP: x, Урон: x)", no "(30s)", no beetle description, no rally/recall buttons)
       else if (type === 'army') {
         modalIcon.textContent = '⚔️';
         modalTitle.textContent = t('armyTitle');
@@ -5617,14 +5349,14 @@
               <div>• <b>${T('Слух волосками', 'Hearing with hairs')}</b>: ${T('ушей у пауков нет — звуки и колебания они улавливают чувствительными волосками на лапах.', 'spiders have no ears — they sense sounds and vibrations with sensitive hairs on their legs.')}</div>
               <div>• <b>${T('Внешнее пищеварение', 'External digestion')}</b>: ${T('пауки не пережёвывают добычу во рту, а впрыскивают пищеварительные ферменты и высасывают разжиженную массу.', 'spiders do not chew prey; they inject digestive enzymes and suck up the liquefied mass.')}</div>
               <div class="font-extrabold text-amber-300 pt-1">${T('Паутина и питание', 'Silk & diet')}</div>
-              <div>• <b>${T('Прочность и растяжимость', 'Strength and stretch')}</b>: ${T('белковая нить паутины способна растягиваться в несколько раз, а у отдельных видов (например, паука Дарвина) превосходит по прочности сталь и кевлар той же толщины.', 'the protein silk thread can stretch several times its length, and in some species (e.g. Darwin's bark spider) it is stronger than steel and Kevlar of the same thickness.')}</div>
+              <div>• <b>${T('Прочность и растяжимость', 'Strength and stretch')}</b>: ${T('белковая нить паутины способна растягиваться в несколько раз, а у отдельных видов (например, паука Дарвина) превосходит по прочности сталь и кевлар той же толщины.', 'the protein silk thread can stretch several times its length, and in some species (e.g. Darwin\'s bark spider) it is stronger than steel and Kevlar of the same thickness.')}</div>
               <div>• <b>${T('Экономия ресурсов', 'Saving resources')}</b>: ${T('пауки часто съедают старые нити паутины, чтобы повторно использовать белок.', 'spiders often eat old strands of web to reuse the protein.')}</div>
               <div>• <b>${T('Редкие исключения в рационе', 'Rare exceptions in the diet')}</b>: ${T('подавляющее большинство пауков — хищники, но скакунчик Bagheera kiplingi (багира Киплинга) питается в основном растительной пищей.', 'the vast majority of spiders are predators, but the jumping spider Bagheera kiplingi feeds mostly on plants.')}</div>
             </div>
           </div>`;
         const orders = [
           [T('Богомоловые', 'Mantises'), soon('❔', T('Богомол', 'Mantis'))],
-          [T('Жесткокрылые', 'Beetles'), soon('🪲', T('Жук', 'Beetle'), T('Временно заменён пауком', 'Temporarily replaced by the spider'))],
+          [T('Жесткокрылые', 'Beetles'), soon('🕷️'.replace('🕷️', '🪲'), T('Жук', 'Beetle'), T('Временно заменён пауком', 'Temporarily replaced by the spider'))],
           [T('Стрекозы', 'Dragonflies'), soon('❔', T('Стрекоза', 'Dragonfly'))],
           [T('Чешуекрылые', 'Butterflies & moths'), soon('🦋', T('Бабочка', 'Butterfly'))]
         ];
@@ -5637,7 +5369,7 @@
         modalBody.innerHTML = `<div class="flex flex-col gap-2.5">${html}</div>`;
       }
 
-      // 4. QUESTS
+      // 4. QUESTS (No "1/1" counter, percentage instead of "В процессе", all 10 Mushroom Storage quests)
       else if (type === 'quests') {
         modalIcon.textContent = '📜';
         modalTitle.textContent = t('questsTitle');
@@ -5682,133 +5414,69 @@
         });
       }
 
-      // 5. SETTINGS WITH SECTIONS + 200+ LANGUAGES + ADMIN SECTION (ONLY WHEN profileName === 'Admin')
+      // 5. SETTINGS (Control size slider + Move controls button + 33 Languages)
       else if (type === 'settings') {
         modalIcon.textContent = '⚙️';
         modalTitle.textContent = t('settingsTitle');
 
-        const isAdmin = profileName === 'Admin';
-        const tabs = [
-          ['controls', '🎮 Управление'],
-          ['display', '🔊 Экран и Звук'],
-          ['lang', `🌐 Языки (${LANG_ORDER.length})`],
-          ['account', '👤 Аккаунт']
+        const toggles = [
+          { key: 'music', label: t('musicLabel'), val: state.settings.music },
+          { key: 'sfx', label: t('sfxLabel'), val: state.settings.sfx },
+          { key: 'fps', label: t('fpsLabel'), val: state.settings.fps },
+          { key: 'zoomEnabled', label: t('zoomLabel'), val: state.settings.zoomEnabled },
+          { key: 'fullscreen', label: t('fullLabel'), val: Boolean(document.fullscreenElement) }
         ];
-        if (isAdmin) tabs.push(['admin', '🛠️ Админ']);
 
         const curScalePct = Math.round((state.settings.controlScale || 1) * 100);
-        const filteredLangs = LANG_ORDER.filter(code => {
-          if (!langSearchQuery.trim()) return true;
-          const q = langSearchQuery.trim().toLowerCase();
-          return (I18N[code]?.name || '').toLowerCase().includes(q) || code.toLowerCase().includes(q);
-        });
 
-        let tabContent = '';
-        if (settingsTab === 'controls') {
-          tabContent = `
-            <div class="pa-panel p-3 space-y-2.5">
-              <div class="font-bold text-amber-200">${t('ctrlLabel')}</div>
-              <div class="grid grid-cols-3 gap-1.5">
-                ${[['joystick', 'ctrlJoystick'], ['tap', 'ctrlTap'], ['arrows', 'ctrlArrows']].map(([m, k]) => `
-                  <button data-cmode="${m}" class="cmode-btn ${state.settings.controlMode === m ? 'pa-btn-amber' : 'pa-btn'} py-1.5 px-2 text-xs font-bold">${t(k)}</button>`).join('')}
-              </div>
-
-              <div class="pt-1 space-y-1">
-                <div class="flex justify-between text-xs font-bold text-amber-100">
-                  <span>${t('ctrlSizeLabel')}</span>
-                  <span id="ctrlScalePctVal" class="text-amber-300">${curScalePct}%</span>
-                </div>
-                <input id="ctrlScaleSlider" type="range" min="60" max="160" step="5" value="${curScalePct}" class="w-full accent-amber-400 cursor-pointer" />
-              </div>
-
-              ${state.screen === 'game' ? `
-                <div class="grid grid-cols-2 gap-1.5 pt-1">
-                  <button id="btnMoveControls" class="pa-btn-amber py-2 px-2 text-xs font-extrabold">${t('ctrlMoveBtn')}</button>
-                  <button id="btnResetControls" class="pa-btn py-2 px-2 text-xs font-bold">${t('ctrlResetBtn')}</button>
-                </div>
-              ` : ''}
+        modalBody.innerHTML = `
+          <!-- Language Selector Grid (33 Languages) -->
+          <div class="pa-panel p-3 space-y-2">
+            <div class="font-bold text-amber-200">${t('langLabel')}</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-40 overflow-y-auto pa-scroll pr-1">
+              ${LANG_ORDER.map(code => `
+                <button data-lang="${code}" class="lang-choice-btn ${state.settings.lang === code ? 'pa-btn-amber' : 'pa-btn'} py-1.5 px-2 text-xs font-bold">
+                  ${I18N[code].name}
+                </button>
+              `).join('')}
             </div>
-          `;
-        } else if (settingsTab === 'display') {
-          const toggles = [
-            { key: 'music', label: t('musicLabel'), val: state.settings.music },
-            { key: 'sfx', label: t('sfxLabel'), val: state.settings.sfx },
-            { key: 'fps', label: t('fpsLabel'), val: state.settings.fps },
-            { key: 'zoomEnabled', label: t('zoomLabel'), val: state.settings.zoomEnabled },
-            { key: 'fullscreen', label: t('fullLabel'), val: Boolean(document.fullscreenElement) }
-          ];
-          tabContent = toggles.map(r => `
+          </div>
+
+          <!-- Controls Mode, Size & Position -->
+          <div class="pa-panel p-3 space-y-2.5">
+            <div class="font-bold text-amber-200">${t('ctrlLabel')}</div>
+            <div class="grid grid-cols-3 gap-1.5">
+              ${[['joystick', 'ctrlJoystick'], ['tap', 'ctrlTap'], ['arrows', 'ctrlArrows']].map(([m, k]) => `
+                <button data-cmode="${m}" class="cmode-btn ${state.settings.controlMode === m ? 'pa-btn-amber' : 'pa-btn'} py-1.5 px-2 text-xs font-bold">${t(k)}</button>`).join('')}
+            </div>
+
+            <div class="pt-1 space-y-1">
+              <div class="flex justify-between text-xs font-bold text-amber-100">
+                <span>${t('ctrlSizeLabel')}</span>
+                <span id="ctrlScalePctVal" class="text-amber-300">${curScalePct}%</span>
+              </div>
+              <input id="ctrlScaleSlider" type="range" min="60" max="160" step="5" value="${curScalePct}" class="w-full accent-amber-400 cursor-pointer" />
+            </div>
+
+            ${state.screen === 'game' ? `
+              <div class="grid grid-cols-2 gap-1.5 pt-1">
+                <button id="btnMoveControls" class="pa-btn-amber py-2 px-2 text-xs font-extrabold">${t('ctrlMoveBtn')}</button>
+                <button id="btnResetControls" class="pa-btn py-2 px-2 text-xs font-bold">${t('ctrlResetBtn')}</button>
+              </div>
+            ` : ''}
+          </div>
+
+          ${toggles.map(r => `
             <div class="pa-panel p-3 flex items-center justify-between gap-3">
               <div class="font-bold text-amber-200">${r.label}</div>
               <div data-setting="${r.key}" class="setting-toggle pa-switch ${r.val ? 'active' : ''}">
                 <div class="pa-switch-knob"></div>
               </div>
             </div>
-          `).join('');
-        } else if (settingsTab === 'lang') {
-          tabContent = `
-            <div class="pa-panel p-3 space-y-2">
-              <div class="font-bold text-amber-200">${t('langLabel')} (${LANG_ORDER.length})</div>
-              <input id="langSearchInput" type="text" value="${langSearchQuery.replace(/"/g, '')}" placeholder="Поиск языка..."
-                class="w-full px-2.5 py-1.5 rounded-lg bg-[#1a1008] border-2 border-amber-800 text-xs text-white focus:outline-none focus:border-amber-400" />
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-48 overflow-y-auto pa-scroll pr-1">
-                ${filteredLangs.map(code => `
-                  <button data-lang="${code}" class="lang-choice-btn ${state.settings.lang === code ? 'pa-btn-amber' : 'pa-btn'} py-1.5 px-2 text-xs font-bold truncate">
-                    ${I18N[code].name}
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-          `;
-        } else if (settingsTab === 'account') {
-          tabContent = accountSectionHtml();
-        } else if (settingsTab === 'admin' && isAdmin) {
-          tabContent = `
-            <div class="pa-panel p-3 space-y-2.5 border-amber-400">
-              <div class="font-extrabold text-amber-300 text-xs">🛠️ ПАНЕЛЬ РАЗРАБОТЧИКА / АДМИНА (Admin)</div>
-              <div class="grid grid-cols-3 gap-1.5">
-                <button id="admAddLeaf" class="pa-btn-green py-2 px-2 text-xs font-bold">+1000 🍃</button>
-                <button id="admAddMush" class="pa-btn-green py-2 px-2 text-xs font-bold">+1000 🍄</button>
-                <button id="admAddNut" class="pa-btn-green py-2 px-2 text-xs font-bold">+1000 🌰</button>
-              </div>
-              <div class="grid grid-cols-2 gap-1.5">
-                <button id="admMaxRooms" class="pa-btn-amber py-2 px-2 text-xs font-bold">🏰 Все комнаты 10 ур.</button>
-                <button id="admSpawnSpider" class="pa-btn-red py-2 px-2 text-xs font-bold">🕷️ Призвать паука</button>
-              </div>
-              <div class="grid grid-cols-2 gap-1.5">
-                <button id="admKillSpider" class="pa-btn py-2 px-2 text-xs font-bold">☠️ Убрать паука</button>
-                <button id="admTpQueen" class="pa-btn py-2 px-2 text-xs font-bold">👑 К Королеве</button>
-              </div>
-            </div>
-          `;
-        }
-
-        modalBody.innerHTML = `
-          <div class="flex flex-wrap gap-1.5">
-            ${tabs.map(([id, lbl]) => `
-              <button data-stab="${id}" class="stab-btn ${settingsTab === id ? 'pa-btn-amber' : 'pa-btn'} px-2.5 py-1.5 text-xs font-extrabold">${lbl}</button>
-            `).join('')}
-          </div>
-          ${tabContent}
+          `).join('')}
+          ${accountSectionHtml()}
         `;
-
-        document.querySelectorAll('.stab-btn').forEach(btn => {
-          btn.onclick = () => {
-            sound.playClick();
-            settingsTab = btn.dataset.stab;
-            renderModalContent();
-          };
-        });
-
-        if (settingsTab === 'account') bindAccountSection();
-
-        const langSearch = document.getElementById('langSearchInput');
-        if (langSearch) {
-          langSearch.oninput = () => {
-            langSearchQuery = langSearch.value;
-            renderModalContent();
-          };
-        }
+        bindAccountSection();
 
         document.querySelectorAll('.lang-choice-btn').forEach(btn => {
           btn.onclick = () => {
@@ -5871,22 +5539,6 @@
             renderModalContent();
           };
         });
-
-        if (settingsTab === 'admin' && isAdmin) {
-          document.getElementById('admAddLeaf').onclick = () => { state.resources.leaf = getMaxStorage('leaf') || 1000; updateHudValues(); showToast('+🍃'); };
-          document.getElementById('admAddMush').onclick = () => { state.resources.mushroom = getMaxStorage('mushroom') || 1000; updateHudValues(); showToast('+🍄'); };
-          document.getElementById('admAddNut').onclick = () => { state.resources.nut = getMaxStorage('nut') || 1000; updateHudValues(); showToast('+🌰'); };
-          document.getElementById('admMaxRooms').onclick = () => {
-            state.rooms = { queen: 10, nut: 10, leaf: 10, mushroom: 10, nursery: 10 };
-            ['leaf', 'mushroom', 'nut'].forEach(growNodes);
-            refreshSoldierStats();
-            updateHudValues();
-            showToast('Все комнаты 10 ур.');
-          };
-          document.getElementById('admSpawnSpider').onclick = () => { state.location = 'surface'; spawnRaiderBeetle(); raiderBeetle.x = player.x + 180; raiderBeetle.y = player.y; sound.updateMusicLoop(); };
-          document.getElementById('admKillSpider').onclick = () => { raiderBeetle = null; showToast('Паук убран'); };
-          document.getElementById('admTpQueen').onclick = () => { state.location = 'anthill'; player.x = queenAI.x; player.y = queenAI.y + 40; sound.updateMusicLoop(); };
-        }
       }
     }
 
